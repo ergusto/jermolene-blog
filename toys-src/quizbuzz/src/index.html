@@ -658,8 +658,6 @@ if(H.settings.setsV!==2){if(H.settings.sets.includes('general')&&!H.settings.set
 H.settings.sets=H.settings.sets.filter(v=>QSETS.some(([k])=>k===v));if(!H.settings.sets.length)H.settings.sets=['general'];
 function saveSettings(){store.set('qb.settings',H.settings)}
 if(!['show','mm'].includes(H.settings.game))H.settings.game='show';
-// robots used to be on or off; now it is how many of the practice pads are robots
-if(typeof H.settings.bots!=='number')H.settings.bots=H.settings.bots===false?0:5;
 function makeLineup(){return ['draw',...shuffle(MIDDLE).slice(0,[2,3,5][H.settings.length]||3),'furlong']}
 H.lineup=makeLineup();
 const round=()=>mmOn()?ROUNDS.mm:ROUNDS[H.lineup[H.ri]];
@@ -1353,7 +1351,7 @@ function renderHost(){
     seg('Length','length',[[0,'Short'],[1,'Standard'],[2,'Long']])+
     `<div class="setting wide"><span>Questions from</span><div class="chks">${QSETS.map(([v,t])=>`<label><input type="checkbox" data-qs="${v}" ${H.settings.sets.includes(v)?'checked':''}>${t}</label>`).join('')}</div></div>`+
     `<div class="setting wide"><span>Running order</span><span class="lineup">${H.lineup.map(id=>esc(ROUNDS[id].name)).join(' \u00b7 ')}</span><button type="button" class="hb" id="bShuffle">Shuffle</button></div>`+
-    (MODE==='studio'?seg('Robot players','bots',[0,1,2,3,4,5].map(n=>[n,n?String(n):'None'])):'')+
+    (MODE==='studio'?seg('Robot players','bots',[[true,'On'],[false,'Off']]):'')+
     seg('Sound','sound',[[true,'On'],[false,'Off']])+
     `<div class="setting"><span>Questions</span><button type="button" class="hb" id="bReset">Forget asked questions</button>${H.flagged.length?`<button type="button" class="hb" id="bCopyFlags">Copy ${H.flagged.length} flagged</button>`:''}</div>`;
   if(lobby&&H.settings.game==='mm')$('#settings').querySelectorAll('[aria-label="Length"],.chks,#bShuffle').forEach(e=>e.closest('.setting').remove());
@@ -1514,14 +1512,13 @@ function buildPads(){
   if(pads.length===want&&pads.botsSetting===H.settings.bots&&pads.role===H.settings.role)return;
   if(H.phase!=='lobby'&&pads.length)return;
   const grid=$('#pads');
-  if(pads.length&&pads.botsSetting!==H.settings.bots){const gone=pads.filter(p=>p.bot).map(p=>p.pid);H.players=H.players.filter(p=>!gone.includes(p.id))}
   pads.forEach(p=>{p.dead=true;clearTimeout(p.botT)});
   grid.innerHTML='';fits.splice(1);
   pads=[];
   for(let n=0;n<6;n++){
     const cell=document.createElement('div');cell.className='padcell';grid.appendChild(cell);
     const human=n===0&&H.settings.role==='play';
-    pads.push(new Pad(cell,'p'+(n+1),{n,label:human?'Pad 1 · you':`Pad ${n+1}`,name:DEFAULT_NAMES[n],bot:!human&&n-(H.settings.role==='play'?1:0)<H.settings.bots}));
+    pads.push(new Pad(cell,'p'+(n+1),{n,label:human?'Pad 1 · you':`Pad ${n+1}`,name:DEFAULT_NAMES[n],bot:H.settings.bots&&!human}));
   }
   if(H.settings.toddler){const cell=document.createElement('div');cell.className='padcell';grid.appendChild(cell);pads.push(new Pad(cell,'tod',{label:'Toddler',toddler:true}))}
   pads.botsSetting=H.settings.bots;pads.role=H.settings.role;
