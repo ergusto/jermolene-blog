@@ -1346,7 +1346,7 @@ function renderHost(){
     :[btn('bNext','Next',!!H.next?'primary':'',!H.next),btn('bPause',Clock.paused?'Resume':'Pause'),btn('bSkip','Skip question','',ph!=='q'),hostLAN()?btn('bJoinCode',Join.ov?'Hide join code':'Join code',!Join.ov&&H.players.some(p=>p.away)?'alert':''):'',qm?btn('bFlag','Flag question','',!H.q||ph==='lobby'):'',btn('bQuit',ph==='final'?'New game':'End game')].join('');
   $('#settings').hidden=!lobby;
   if(lobby)$('#settings').innerHTML=
-    seg('Game','game',[['show','Quiz show'],['mm','Mastermind']])+(H.settings.game==='mm'?'<p class="setnote">Mastermind: everyone picks a specialist subject, then takes the chair for ten questions on it.</p>':'')+
+    seg('Quiz Mode','game',[['show','Quiz show'],['mm','Mastermind']])+(H.settings.game==='mm'?'<p class="setnote">Mastermind: everyone picks a specialist subject, then takes the chair for ten questions on it.</p>':'')+
     seg('Host','role',[['play','Playing'],['host','Quizmaster']])+
     seg('Length','length',[[0,'Short'],[1,'Standard'],[2,'Long']])+
     `<div class="setting wide"><span>Questions from</span><div class="chks">${QSETS.map(([v,t])=>`<label><input type="checkbox" data-qs="${v}" ${H.settings.sets.includes(v)?'checked':''}>${t}</label>`).join('')}</div></div>`+
