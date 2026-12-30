@@ -450,6 +450,15 @@ body.solo,body.solo *{touch-action:none}
 /* Keep iOS from selecting the page on taps and long presses */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
+/* Mastermind */
+.pad .subs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.pad .subb{border:0;border-radius:14px;background:var(--mustard);color:var(--ink);padding:4px 8px;font:700 16px/1.1 var(--f-body);box-shadow:inset 0 -4px 0 #0003;text-wrap:balance}
+.pad .subb:active{transform:scale(.97)}
+/* waiting for the chair is not being knocked out: dimmed a little, not struck through */
+#podiums.mm .pod.out{filter:brightness(.7)}
+#podiums.mm .pod.out .name{text-decoration:none}
+.board.mmboard .brow{grid-template-columns:44px 200px 1fr 300px 80px}
+.board.mmboard .sub{font:600 22px var(--f-body);color:var(--plum);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
 <div id="app">
@@ -496,7 +505,7 @@ const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Po
 // Food & Drink was a general category until 2026-12-25; its questions now make one set with the themed food questions
 const THEMES=['food','nature','xmusic','ap','peep','titanic','rhw'],
   QSETS=[['general','General knowledge'],...THEMES.map(c=>[c,CATS[c]])];
-function inSet(q){return H.settings.sets.includes(THEMES.includes(q.c)?q.c:'general')}
+function inSet(q){if(mmOn())return q.c===P(H.mm.chair).subject;return H.settings.sets.includes(THEMES.includes(q.c)?q.c:'general')}
 function onlyTheme(q){return H.settings.sets.length===1&&H.settings.sets[0]===q.c}
 function catName(q){return q.s&&onlyTheme(q)?`${CATS[q.c]} · ${q.s}`:CATS[q.c]||''}
 const Bank={all:[],used:new Set(store.get('qb.used',[])),lastCat:null};
@@ -637,6 +646,8 @@ const DRAW_PTS=[500,400,300,250,200,150];
 const RACE_PRIZE=[1500,750,300];
 const TOD_RECHARGE=25000;
 const DEFAULT_NAMES=['Pat','Chris','Sam','Jo','Alex','Viv'];
+ROUNDS.mm={id:'mm',name:'Mastermind',blurb:'',n:10,diffs:[1,2,3],dur:15000};
+const MM_PICK_MS=30000;
 
 const H={phase:'lobby',players:[],ri:-1,qi:0,q:null,qStart:0,qDur:15000,answers:{},gen:0,next:null,banner:null,chooser:null,cracker:null,lineup:[],
   settings:Object.assign({role:'play',length:1,sets:['general','food'],toddler:false,bots:true,sound:true},store.get('qb.settings',{}),{toddler:false}),
@@ -646,9 +657,10 @@ if(H.settings.qs){H.settings.sets={general:['general'],ap:['ap'],mix:['general',
 if(H.settings.setsV!==2){if(H.settings.sets.includes('general')&&!H.settings.sets.includes('food'))H.settings.sets.push('food');H.settings.setsV=2}
 H.settings.sets=H.settings.sets.filter(v=>QSETS.some(([k])=>k===v));if(!H.settings.sets.length)H.settings.sets=['general'];
 function saveSettings(){store.set('qb.settings',H.settings)}
+if(!['show','mm'].includes(H.settings.game))H.settings.game='show';
 function makeLineup(){return ['draw',...shuffle(MIDDLE).slice(0,[2,3,5][H.settings.length]||3),'furlong']}
 H.lineup=makeLineup();
-const round=()=>ROUNDS[H.lineup[H.ri]];
+const round=()=>mmOn()?ROUNDS.mm:ROUNDS[H.lineup[H.ri]];
 const P=id=>H.players.find(p=>p.id===id);
 const roundLen=r=>r.n;
 const live=()=>H.players.filter(p=>!p.out);
@@ -676,6 +688,7 @@ function onHostMsg(pid,m){
   else if(m.t==='ans')onAnswer(pid,m);
   else if(m.t==='bet')onBet(pid,m);
   else if(m.t==='choose')onChoose(pid,m);
+  else if(m.t==='subject')onSubject(pid,m);
   else if(m.t==='ready'){const p=P(pid);if(p&&H.phase==='lobby'){p.ready=!!m.v;if(p.ready)SFX.lock(p.seat);sync()}}
 }
 /* presence (multi-window and, later, WebRTC): a player silent for 6 s is marked away */
@@ -685,6 +698,8 @@ setInterval(()=>{if(MODE!=='host')return;let ch=false;const now=Date.now();
 /* ---- game flow ---- */
 function startGame(){
   if(H.players.length<2)return;
+  if(H.settings.game==='mm')return startMastermind();
+  H.mm=null;
   H.players.forEach(p=>{Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,perm:null,fx:null,ready:false})});
   H.ri=-1;H.tod.readyAt=Clock.v+8000;
   setPhase('lineup');SFX.fanfare();sync();autoNext(7000,nextRound);
@@ -729,6 +744,7 @@ function reveal(){
     let d=0;const ok=!!(p.ans&&p.ans.i===q.k);
     if(r.id==='draw'&&ok)d=DRAW_PTS[right.indexOf(p)];
     if(r.id==='pick'&&ok)d=200;
+    if(r.id==='mm'&&ok)d=1;
     if(r.id==='count'){if(ok)d=Math.max(50,Math.round(1000*(1-p.ans.ms/H.qDur)/10)*10);else if(p.ans)d=-250}
     if(r.id==='wager')d=ok?p.bet:-p.bet;
     if(r.id==='lives'&&!p.out&&!ok){p.hearts--;if(p.hearts<=0)knocked.push(p)}
@@ -749,6 +765,7 @@ function reveal(){
   else autoNext(4200,nextQ);
 }
 function nextQ(){
+  if(mmOn())return mmNextQ();
   H.qi++;const r=round();
   if(r.id==='lives'&&(live().length<=1||H.qi>=roundLen(r)))return endLives();
   if(H.qi>=roundLen(r))return scores();
@@ -878,6 +895,74 @@ function onToddler(target){
   setTimeout(()=>{SFX[kind==='pie'?'splat':kind]();sync(kind==='pie');after(6200,()=>{renderStage();if(t.fx&&t.fx.id===id)t.fx=null})},650);
 }
 
+/* ---- Mastermind: each player picks a specialist subject, then takes the chair for ten questions on it ----
+   A game of its own (settings.game==='mm'), run as one pseudo-round so the question, reveal and buzzer screens are shared.
+   Only the player in the chair is not `out`, which is what stops the others answering. */
+function mmOn(){return !!H.mm&&H.phase!=='lobby'}
+const mmCount=c=>Bank.all.filter(q=>q.c===c).length;
+// a subject stays on offer while it has ten unasked questions for one more player
+const mmSubjects=()=>Object.keys(CATS).filter(c=>Math.floor(mmCount(c)/ROUNDS.mm.n)>H.players.filter(p=>p.subject===c).length).map(c=>({c,n:CATS[c]}));
+const mmRank=p=>1+H.players.filter(q=>q.score>p.score||(q.score===p.score&&q.mmMs<p.mmMs)).length;
+const mmSorted=()=>H.players.slice().sort((a,b)=>mmRank(a)-mmRank(b)||a.seat-b.seat);
+function startMastermind(){
+  H.players.forEach(p=>Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,ready:false,subject:null,mmMs:0,mmDone:false}));
+  H.mm={chair:null,asked:new Set()};H.q=null;H.qi=0;
+  setPhase('mmpick');H.qStart=Clock.v;H.qDur=MM_PICK_MS;SFX.fanfare();sync();autoNext(MM_PICK_MS,mmClosePick);
+}
+function onSubject(pid,m){
+  const p=P(pid);if(!p||H.phase!=='mmpick'||p.subject||!mmSubjects().some(s=>s.c===m.c))return;
+  p.subject=m.c;SFX.lock(p.seat);sync();
+  if(H.players.every(q=>q.subject)){H.next=null;later(900,mmClosePick)}
+}
+function mmClosePick(){
+  if(H.phase!=='mmpick')return;
+  H.players.forEach(p=>{if(!p.subject)p.subject=pick(mmSubjects()).c});
+  mmNextChair();
+}
+function mmNextChair(){
+  const c=H.players.find(p=>!p.mmDone);
+  if(!c){H.players.forEach(p=>p.out=false);H.mm.chair=null;return finale()}
+  H.mm.chair=c.id;H.qi=0;H.q=null;ROUNDS.mm.name=`${c.name} in the chair`;
+  H.players.forEach(p=>p.out=p!==c);
+  setPhase('intro');SFX.fanfare();sync();autoNext(5000,mmAsk);
+}
+function mmAsk(){
+  let tries=0;do{freshQuestion()}while(H.mm.asked.has(H.q.id)&&++tries<80);
+  H.mm.asked.add(H.q.id);
+  H.qDur=ROUNDS.mm.dur;setPhase('q');H.qStart=Clock.v;sync();later(H.qDur,reveal);
+}
+function mmNextQ(){
+  const c=P(H.mm.chair);
+  // a skipped question arrives here still in the q phase, and costs no time
+  if(H.phase==='reveal')c.mmMs+=c.ans?c.ans.ms:H.qDur;
+  H.qi++;
+  if(H.qi<ROUNDS.mm.n)return mmAsk();
+  c.mmDone=true;setPhase('mmdone');SFX.right();sync();autoNext(5000,mmNextChair);
+}
+function mmPane(){
+  const ph=H.phase,c=P(H.mm.chair),chips=fn=>`<div class="betters">${H.players.map(p=>`<span class="chip s${p.seat}" style="background:var(--seat)">${esc(p.name)}${fn(p)}</span>`).join('')}</div>`;
+  if(ph==='mmpick')return `<div class="pane card"><div class="k">Mastermind</div><div class="big mid">Choose your specialist subject</div><p>Pick one on your buzzer. Ten questions each.</p>${chips(p=>p.subject?' · '+esc(CATS[p.subject]):'')}${lampsHTML()}</div>`;
+  if(ph==='intro'&&c)return `<div class="pane card"><div class="k">In the chair · ${H.players.filter(p=>p.mmDone).length+1} of ${H.players.length}</div><div class="big mid">${esc(c.name)}</div><p>Specialist subject: <b>${esc(CATS[c.subject])}</b>. Ten questions.</p></div>`;
+  if(ph==='mmdone'&&c)return `<div class="pane card"><div class="k">${esc(c.name)} · ${esc(CATS[c.subject])}</div><div class="big">${c.score} out of ${ROUNDS.mm.n}</div>${chips(p=>p.mmDone?' · '+p.score:'')}</div>`;
+  if(ph==='final'){
+    const list=mmSorted();
+    return `<div class="pane card" style="justify-content:flex-start;padding-top:28px;gap:8px"><div class="k">And tonight’s Mastermind is</div><div class="big mid">${esc(list[0].name)}</div><div class="board tight mmboard" style="width:1000px">${list.map(p=>`<div class="brow s${p.seat}"><div class="pl">${mmRank(p)}</div><div class="nm">${esc(p.name)}</div><div><div class="bar" style="width:${Math.max(4,p.score/ROUNDS.mm.n*100)}%"></div></div><div class="sub">${esc(CATS[p.subject])}</div><div class="sc">${p.score}</div></div>`).join('')}</div></div>`;
+  }
+  return '';
+}
+function mmPadView(p,base,answer){
+  const ph=H.phase,c=P(H.mm.chair),me=c===p,sub=q=>CATS[q.subject];
+  base={...base,place:null,board:null};
+  if(ph==='mmpick')return p.subject?{...base,s:'msg',h:sub(p),p:'Your specialist subject. Waiting for the others…'}:{...base,s:'subject',subjects:mmSubjects(),...timeLeft()};
+  if(ph==='final'){const rank=mmRank(p);return {...base,s:'msg',h:rank===1?'Mastermind!':`${ORD(rank)} place`,p:`${p.score} out of ${ROUNDS.mm.n} on ${sub(p)}.`,board:mmSorted().map(q=>({n:q.name,seat:q.seat,score:q.score,place:ORD(mmRank(q)),me:q===p}))}}
+  if(!c)return null;
+  if(ph==='intro')return {...base,s:'msg',h:me?'You’re in the chair':`${c.name} is in the chair`,p:me?`Ten questions on ${sub(p)}. Answer on this buzzer.`:`Specialist subject: ${sub(c)}.`};
+  if(ph==='mmdone')return {...base,s:'msg',h:me?`${p.score} out of ${ROUNDS.mm.n}`:`${c.name} scored ${c.score}`,p:me?'Well played.':`On ${sub(c)}.`};
+  if(ph==='q')return me?{...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,...timeLeft()}:{...base,s:'msg',h:`${c.name} is in the chair`,p:`Question ${H.qi+1} of ${ROUNDS.mm.n} on ${sub(c)}.`};
+  if(ph==='reveal')return me?{...base,s:'verdict',ok:p.ok===true?'ok':p.ok===false?'bad':'none',delta:p.delta||0,correct:answer(),note:`${p.score} so far.`}:{...base,s:'msg',h:c.ok?'Correct!':'Not this time',p:`${c.name} has ${c.score} so far.`};
+  return null;
+}
+
 /* ---- host controls ---- */
 function skipQuestion(){
   if(H.phase!=='q'&&H.phase!=='bet')return;
@@ -896,7 +981,7 @@ function abandon(){Join.ov=false;Clock.ev.forEach(e=>e.dead=true);Clock.ev=[];H.
   Clock.paused=false;$('#pausedOv').hidden=true;sync()}
 
 /* ============ what each pad sees ============ */
-function tutOpts(){return {lineup:H.lineup,toddler:H.settings.toddler,role:H.settings.role,bank:Bank.all.filter(inSet).length}}
+function tutOpts(){return {mm:H.settings.game==='mm',lineup:H.settings.game==='mm'?[]:H.lineup,toddler:H.settings.toddler,role:H.settings.role,bank:Bank.all.filter(inSet).length}}
 function padView(p){
   const r=round(),ph=H.phase;
   const base={name:p.name,seat:p.seat,score:p.score,fx:p.fx||null,hearts:r&&r.id==='lives'&&ph!=='intro'?p.hearts:null,
@@ -905,6 +990,7 @@ function padView(p){
     board:['intro','scores','final','raceend'].includes(ph)?boardFor(p):null,
     race:r&&r.id==='furlong'&&['intro','reveal','race','raceend'].includes(ph)?raceFor(p):null};
   const answer=()=>LETTERS[H.q.k]+'. '+H.q.opts[H.q.k];
+  if(mmOn()){const v=mmPadView(p,base,answer);if(v)return v}
   if(ph==='lobby')return {...base,s:'tut',ready:p.ready,...tutOpts()};
   if(ph==='lineup')return {...base,s:'msg',h:'Tonight’s rounds',p:H.lineup.map(id=>ROUNDS[id].name).join(' · ')};
   if(ph==='intro')return {...base,s:'msg',h:r.name,p:r.blurb};
@@ -1005,6 +1091,7 @@ function slidePods(was){
 function renderStage(deltas){
   const ph=H.phase,r=round();
   pods.classList.toggle('qm',H.settings.role==='host');
+  pods.classList.toggle('mm',mmOn());
   /* podiums stand in score order, highest on the left (seat order while tied), and slide when the order changes.
      The order holds still while a question is up, so nobody hunts for their podium mid-answer. */
   if(ph!=='q'||!H.podOrder)H.podOrder=H.players.slice().sort((a,b)=>b.score-a.score||a.seat-b.seat).map(p=>p.id);
@@ -1022,6 +1109,7 @@ function renderStage(deltas){
   if(ph==='lobby'){
     if($('#join')){joinFoot();return renderBanner()}
     pane=joinShell();
+  } else if(mmOn()&&(pane=mmPane())){
   } else if(ph==='lineup'){
     pane=`<div class="pane card"><div class="k">Tonight’s running order</div><div class="lineup-list">${H.lineup.map((id,i)=>`<div class="${id==='furlong'?'fin':''}" style="animation-delay:${.3+i*.35}s"><em>${i+1}</em>${esc(ROUNDS[id].name)}</div>`).join('')}</div></div>`;
   } else if(ph==='intro'){
@@ -1103,6 +1191,8 @@ function tutSlides(o){
      art:`<div class="mph s2"><div class="bar"><span>JO</span><span>500</span></div>${['Holmfirth','Skipton','Haworth','Whitby'].map((x,i)=>`<div class="mab c${i} ${i===2?'t-ring':'t-fade'}"><span>${LETTERS[i]}</span>${x}</div>`).join('')}<div class="ll t-show" style="animation-delay:2.2s">LOCKED IN</div></div><div class="fing"></div>`}
   ];
   (o.lineup||[]).forEach((id,i,a)=>L.push({k:i===a.length-1?'The final round':`Round ${ROUND_WORDS[i]}`,t:ROUNDS[id].name,b:ROUND_TIPS[id],art:ROUND_ART[id]()}));
+  if(o.mm)L.push({k:'Mastermind',t:'Pick your subject',b:'When the game starts, choose a <b>specialist subject</b> on your buzzer. Two players can share one.',art:`<div class="wcat">Specialist subject<b>Film</b></div><div class="chips"><i>History</i><i class="up">Film</i><i>Nature</i></div>`},
+    {k:'Mastermind',t:'In the chair',b:'One at a time, you get <b>ten questions</b> on your subject. A point for each one right. Quickest total time splits a tie.',art:mpod(145,150,2,'Sam','lit','7')+'<div class="tpen" style="color:var(--cream)">7 out of 10</div>'});
   if(o.toddler)L.push({k:'Watch out',t:'The toddler strikes',b:'Our youngest contestant can <b>splat</b>, freeze or jumble any player they like. Then they have to wait a little.',
      art:mpod(145,150,2,'Sam','lit','400')+'<div class="tpie"></div><div class="tsplat"></div><div class="dl" style="left:160px;top:282px;color:var(--coral);animation-delay:1.7s">−150</div>'});
   L.push(o.role==='host'
@@ -1256,6 +1346,7 @@ function renderHost(){
     :[btn('bNext','Next',!!H.next?'primary':'',!H.next),btn('bPause',Clock.paused?'Resume':'Pause'),btn('bSkip','Skip question','',ph!=='q'),hostLAN()?btn('bJoinCode',Join.ov?'Hide join code':'Join code',!Join.ov&&H.players.some(p=>p.away)?'alert':''):'',qm?btn('bFlag','Flag question','',!H.q||ph==='lobby'):'',btn('bQuit',ph==='final'?'New game':'End game')].join('');
   $('#settings').hidden=!lobby;
   if(lobby)$('#settings').innerHTML=
+    seg('Game','game',[['show','Quiz show'],['mm','Mastermind']])+(H.settings.game==='mm'?'<p class="setnote">Mastermind: everyone picks a specialist subject, then takes the chair for ten questions on it.</p>':'')+
     seg('Host','role',[['play','Playing'],['host','Quizmaster']])+
     seg('Length','length',[[0,'Short'],[1,'Standard'],[2,'Long']])+
     `<div class="setting wide"><span>Questions from</span><div class="chks">${QSETS.map(([v,t])=>`<label><input type="checkbox" data-qs="${v}" ${H.settings.sets.includes(v)?'checked':''}>${t}</label>`).join('')}</div></div>`+
@@ -1263,6 +1354,7 @@ function renderHost(){
     (MODE==='studio'?seg('Robot players','bots',[[true,'On'],[false,'Off']]):'')+
     seg('Sound','sound',[[true,'On'],[false,'Off']])+
     `<div class="setting"><span>Questions</span><button type="button" class="hb" id="bReset">Forget asked questions</button>${H.flagged.length?`<button type="button" class="hb" id="bCopyFlags">Copy ${H.flagged.length} flagged</button>`:''}</div>`;
+  if(lobby&&H.settings.game==='mm')$('#settings').querySelectorAll('[aria-label="Length"],.chks,#bShuffle').forEach(e=>e.closest('.setting').remove());
   $('#note').textContent=lobby
     ?(MODE==='host'?'Buzzers: open this page in more windows with #pad at the end of the address. ':'')+(qm?'Quizmaster: you don’t play or score. You can skip and flag questions, and tap a podium to adjust a score by 100.':`Playing: you’re a contestant${MODE==='studio'?' on pad 1':''}. Nothing on this screen shows an answer before everyone else sees it.`)
     :(qm?'Tap a podium: +100. Long-press: −100.':'');
@@ -1320,6 +1412,7 @@ class Pad{
     if(v.s==='join')this.botT=setTimeout(()=>this.join(DEFAULT_NAMES[this.opts.n]),400);
     if(v.s==='tut'&&!v.ready)this.botT=setTimeout(()=>this.send({t:'ready',v:true}),rnd(4000,14000)/SPEED);
     if(v.s==='bet')this.botT=setTimeout(()=>this.send({t:'bet',v:pick(v.opts)}),rnd(1200,6000)/SPEED);
+    if(v.s==='subject')this.botT=setTimeout(()=>this.send({t:'subject',c:pick(v.subjects).c}),rnd(1200,5000)/SPEED);
     if(v.s==='q'&&v.locked==null){this.botT=setTimeout(()=>{const k=window.__cheat(v.qid);const i=k>=0&&Math.random()<.6?k:Math.floor(Math.random()*4);this.answer(i)},(rnd(1500,9000)+(v.frozenMs||0))/SPEED)}
     if(v.s==='choose')this.botT=setTimeout(()=>this.send({t:'choose',target:pick(v.targets).id}),rnd(900,2600)/SPEED);
   }
@@ -1328,6 +1421,7 @@ class Pad{
     if(b.dataset.a!=null)this.answer(+b.dataset.a);
     else if(b.dataset.t)this.send({t:'choose',target:b.dataset.t});
     else if(b.dataset.bet)this.send({t:'bet',v:+b.dataset.bet});
+    else if(b.dataset.sub)this.send({t:'subject',c:b.dataset.sub});
     else if(b.dataset.hit){this.send({t:'chaos',target:b.dataset.hit});b.classList.add('hit');if(this.view&&this.view.charged&&this.view.cycle>=0){this.view.charged=false;this.view.readyIn=TOD_RECHARGE;this.view.cycle+=.5;setTimeout(()=>this.render(this.view),350)}}
     else if(b.dataset.copy!=null){navigator.clipboard.writeText(this.view.code).then(()=>b.textContent='Copied',()=>b.textContent='Couldn’t copy')}
     else if(b.dataset.rtc){if(this.link.g)return;if(b.dataset.rtc==='tod')this.pid='tod';this.link.g=makeRtcGuest(this.pid,this.opts.rtc,m=>this.onMsg(m));this.link.g.connect()}
@@ -1381,6 +1475,7 @@ class Pad{
       const mark={ok:'✓',bad:'✗',none:'–'}[v.ok];
       body=`<div class="verdict${v.race?' tight':''}"><div class="mark ${v.ok}">${mark}</div><div class="pts">${v.delta>0?'+'+v.delta:v.delta<0?v.delta:v.ok==='none'?'No answer':'No points'}</div>${v.correct?`<p>Answer: ${esc(v.correct)}</p>`:''}${v.note?`<p>${esc(v.note)}</p>`:''}</div>`+padRace(v);
     }
+    else if(v.s==='subject')body=padTimer(v)+`<div class="cat2">Choose your specialist subject</div><div class="subs">${v.subjects.map(x=>`<button type="button" class="subb" data-sub="${x.c}">${esc(x.n)}</button>`).join('')}</div>`;
     else if(v.s==='choose')body=`<div class="msg" style="margin:0"><h2 style="font-size:32px">${esc(v.prompt)}</h2></div>${v.targets.map(t=>`<button type="button" class="tgt s${t.seat}" data-t="${t.id}"><span>${esc(t.name)}</span><span>${t.score}</span></button>`).join('')}`;
     el.innerHTML=top+`<div class="body">${body}</div>`;
     this.runTimer(v);
