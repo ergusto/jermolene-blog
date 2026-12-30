@@ -958,7 +958,7 @@ function mmPadView(p,base,answer){
   if(!c)return null;
   if(ph==='intro')return {...base,s:'msg',h:me?'You’re in the chair':`${c.name} is in the chair`,p:me?`Ten questions on ${sub(p)}. Answer on this buzzer.`:`Specialist subject: ${sub(c)}.`};
   if(ph==='mmdone')return {...base,s:'msg',h:me?`${p.score} points`:`${c.name} scored ${c.score}`,p:`${c.mmRight} out of ${ROUNDS.mm.n} on ${sub(c)}.`};
-  if(ph==='q')return me?{...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,...timeLeft()}:{...base,s:'msg',h:`${c.name} is in the chair`,p:`Question ${H.qi+1} of ${ROUNDS.mm.n} on ${sub(c)}.`};
+  if(ph==='q')return me?{...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,qn:`Question ${H.qi+1} of ${ROUNDS.mm.n}`,...timeLeft()}:{...base,s:'msg',h:`${c.name} is in the chair`,p:`Question ${H.qi+1} of ${ROUNDS.mm.n} on ${sub(c)}.`};
   if(ph==='reveal')return me?{...base,s:'verdict',ok:p.ok===true?'ok':p.ok===false?'bad':'none',delta:p.delta||0,correct:answer(),note:`${p.score} so far.`}:{...base,s:'msg',h:c.ok?'Correct!':'Not this time',p:`${c.name} has ${c.score} so far.`};
   return null;
 }
@@ -1478,6 +1478,7 @@ class Pad{
     else if(v.s==='subject')body=padTimer(v)+`<div class="cat2">Choose your specialist subject</div><div class="subs">${v.subjects.map(x=>`<button type="button" class="subb" data-sub="${x.c}">${esc(x.n)}</button>`).join('')}</div>`;
     else if(v.s==='choose')body=`<div class="msg" style="margin:0"><h2 style="font-size:32px">${esc(v.prompt)}</h2></div>${v.targets.map(t=>`<button type="button" class="tgt s${t.seat}" data-t="${t.id}"><span>${esc(t.name)}</span><span>${t.score}</span></button>`).join('')}`;
     el.innerHTML=top+`<div class="body">${body}</div>`;
+    if(v.qn){const q=el.querySelector('.pq');if(q)q.insertAdjacentHTML('beforebegin',`<div class="cat2">${esc(v.qn)}</div>`)}
     this.runTimer(v);
     if(v.fx&&v.fx.id!==this.lastFx){this.lastFx=v.fx.id;if(v.fx.kind==='pie'){const o=document.createElement('div');o.className='ovl splat';el.appendChild(o);setTimeout(()=>o.remove(),2700)}}
   }
