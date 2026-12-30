@@ -647,7 +647,7 @@ const RACE_PRIZE=[1500,750,300];
 const TOD_RECHARGE=25000;
 const DEFAULT_NAMES=['Pat','Chris','Sam','Jo','Alex','Viv'];
 ROUNDS.mm={id:'mm',name:'Mastermind',blurb:'',n:10,diffs:[1,2,3],dur:15000};
-const MM_PICK_MS=30000;
+const MM_PICK_MS=30000,MM_PTS=200;
 
 const H={phase:'lobby',players:[],ri:-1,qi:0,q:null,qStart:0,qDur:15000,answers:{},gen:0,next:null,banner:null,chooser:null,cracker:null,lineup:[],
   settings:Object.assign({role:'play',length:1,sets:['general','food'],toddler:false,bots:true,sound:true},store.get('qb.settings',{}),{toddler:false}),
@@ -658,6 +658,8 @@ if(H.settings.setsV!==2){if(H.settings.sets.includes('general')&&!H.settings.set
 H.settings.sets=H.settings.sets.filter(v=>QSETS.some(([k])=>k===v));if(!H.settings.sets.length)H.settings.sets=['general'];
 function saveSettings(){store.set('qb.settings',H.settings)}
 if(!['show','mm'].includes(H.settings.game))H.settings.game='show';
+// robots used to be on or off; now it is how many of the practice pads are robots
+if(typeof H.settings.bots!=='number')H.settings.bots=H.settings.bots===false?0:5;
 function makeLineup(){return ['draw',...shuffle(MIDDLE).slice(0,[2,3,5][H.settings.length]||3),'furlong']}
 H.lineup=makeLineup();
 const round=()=>mmOn()?ROUNDS.mm:ROUNDS[H.lineup[H.ri]];
@@ -744,7 +746,7 @@ function reveal(){
     let d=0;const ok=!!(p.ans&&p.ans.i===q.k);
     if(r.id==='draw'&&ok)d=DRAW_PTS[right.indexOf(p)];
     if(r.id==='pick'&&ok)d=200;
-    if(r.id==='mm'&&ok)d=1;
+    if(r.id==='mm'&&ok)d=MM_PTS;
     if(r.id==='count'){if(ok)d=Math.max(50,Math.round(1000*(1-p.ans.ms/H.qDur)/10)*10);else if(p.ans)d=-250}
     if(r.id==='wager')d=ok?p.bet:-p.bet;
     if(r.id==='lives'&&!p.out&&!ok){p.hearts--;if(p.hearts<=0)knocked.push(p)}
@@ -905,7 +907,7 @@ const mmSubjects=()=>Object.keys(CATS).filter(c=>Math.floor(mmCount(c)/ROUNDS.mm
 const mmRank=p=>1+H.players.filter(q=>q.score>p.score||(q.score===p.score&&q.mmMs<p.mmMs)).length;
 const mmSorted=()=>H.players.slice().sort((a,b)=>mmRank(a)-mmRank(b)||a.seat-b.seat);
 function startMastermind(){
-  H.players.forEach(p=>Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,ready:false,subject:null,mmMs:0,mmDone:false}));
+  H.players.forEach(p=>Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,ready:false,subject:null,mmMs:0,mmRight:0,mmDone:false}));
   H.mm={chair:null,asked:new Set()};H.q=null;H.qi=0;
   setPhase('mmpick');H.qStart=Clock.v;H.qDur=MM_PICK_MS;SFX.fanfare();sync();autoNext(MM_PICK_MS,mmClosePick);
 }
@@ -934,19 +936,19 @@ function mmAsk(){
 function mmNextQ(){
   const c=P(H.mm.chair);
   // a skipped question arrives here still in the q phase, and costs no time
-  if(H.phase==='reveal')c.mmMs+=c.ans?c.ans.ms:H.qDur;
+  if(H.phase==='reveal'){c.mmMs+=c.ans?c.ans.ms:H.qDur;if(c.ok===true)c.mmRight++}
   H.qi++;
   if(H.qi<ROUNDS.mm.n)return mmAsk();
   c.mmDone=true;setPhase('mmdone');SFX.right();sync();autoNext(5000,mmNextChair);
 }
 function mmPane(){
   const ph=H.phase,c=P(H.mm.chair),chips=fn=>`<div class="betters">${H.players.map(p=>`<span class="chip s${p.seat}" style="background:var(--seat)">${esc(p.name)}${fn(p)}</span>`).join('')}</div>`;
-  if(ph==='mmpick')return `<div class="pane card"><div class="k">Mastermind</div><div class="big mid">Choose your specialist subject</div><p>Pick one on your buzzer. Ten questions each.</p>${chips(p=>p.subject?' · '+esc(CATS[p.subject]):'')}${lampsHTML()}</div>`;
+  if(ph==='mmpick')return `<div class="pane card"><div class="k">Mastermind</div><div class="big mid">Choose your specialist subject</div><p>Pick one on your buzzer. Ten questions each, ${MM_PTS} points for every one right.</p>${chips(p=>p.subject?' · '+esc(CATS[p.subject]):'')}${lampsHTML()}</div>`;
   if(ph==='intro'&&c)return `<div class="pane card"><div class="k">In the chair · ${H.players.filter(p=>p.mmDone).length+1} of ${H.players.length}</div><div class="big mid">${esc(c.name)}</div><p>Specialist subject: <b>${esc(CATS[c.subject])}</b>. Ten questions.</p></div>`;
-  if(ph==='mmdone'&&c)return `<div class="pane card"><div class="k">${esc(c.name)} · ${esc(CATS[c.subject])}</div><div class="big">${c.score} out of ${ROUNDS.mm.n}</div>${chips(p=>p.mmDone?' · '+p.score:'')}</div>`;
+  if(ph==='mmdone'&&c)return `<div class="pane card"><div class="k">${esc(c.name)} · ${esc(CATS[c.subject])}</div><div class="big">${c.score} points</div><p>${c.mmRight} out of ${ROUNDS.mm.n} right.</p>${chips(p=>p.mmDone?' · '+p.score:'')}</div>`;
   if(ph==='final'){
     const list=mmSorted();
-    return `<div class="pane card" style="justify-content:flex-start;padding-top:28px;gap:8px"><div class="k">And tonight’s Mastermind is</div><div class="big mid">${esc(list[0].name)}</div><div class="board tight mmboard" style="width:1000px">${list.map(p=>`<div class="brow s${p.seat}"><div class="pl">${mmRank(p)}</div><div class="nm">${esc(p.name)}</div><div><div class="bar" style="width:${Math.max(4,p.score/ROUNDS.mm.n*100)}%"></div></div><div class="sub">${esc(CATS[p.subject])}</div><div class="sc">${p.score}</div></div>`).join('')}</div></div>`;
+    return `<div class="pane card" style="justify-content:flex-start;padding-top:28px;gap:8px"><div class="k">And tonight’s Mastermind is</div><div class="big mid">${esc(list[0].name)}</div><div class="board tight mmboard" style="width:1000px">${list.map(p=>`<div class="brow s${p.seat}"><div class="pl">${mmRank(p)}</div><div class="nm">${esc(p.name)}</div><div><div class="bar" style="width:${Math.max(4,p.score/(ROUNDS.mm.n*MM_PTS)*100)}%"></div></div><div class="sub">${esc(CATS[p.subject])}</div><div class="sc">${p.score}</div></div>`).join('')}</div></div>`;
   }
   return '';
 }
@@ -954,10 +956,10 @@ function mmPadView(p,base,answer){
   const ph=H.phase,c=P(H.mm.chair),me=c===p,sub=q=>CATS[q.subject];
   base={...base,place:null,board:null};
   if(ph==='mmpick')return p.subject?{...base,s:'msg',h:sub(p),p:'Your specialist subject. Waiting for the others…'}:{...base,s:'subject',subjects:mmSubjects(),...timeLeft()};
-  if(ph==='final'){const rank=mmRank(p);return {...base,s:'msg',h:rank===1?'Mastermind!':`${ORD(rank)} place`,p:`${p.score} out of ${ROUNDS.mm.n} on ${sub(p)}.`,board:mmSorted().map(q=>({n:q.name,seat:q.seat,score:q.score,place:ORD(mmRank(q)),me:q===p}))}}
+  if(ph==='final'){const rank=mmRank(p);return {...base,s:'msg',h:rank===1?'Mastermind!':`${ORD(rank)} place`,p:`${p.score} points: ${p.mmRight} out of ${ROUNDS.mm.n} on ${sub(p)}.`,board:mmSorted().map(q=>({n:q.name,seat:q.seat,score:q.score,place:ORD(mmRank(q)),me:q===p}))}}
   if(!c)return null;
   if(ph==='intro')return {...base,s:'msg',h:me?'You’re in the chair':`${c.name} is in the chair`,p:me?`Ten questions on ${sub(p)}. Answer on this buzzer.`:`Specialist subject: ${sub(c)}.`};
-  if(ph==='mmdone')return {...base,s:'msg',h:me?`${p.score} out of ${ROUNDS.mm.n}`:`${c.name} scored ${c.score}`,p:me?'Well played.':`On ${sub(c)}.`};
+  if(ph==='mmdone')return {...base,s:'msg',h:me?`${p.score} points`:`${c.name} scored ${c.score}`,p:`${c.mmRight} out of ${ROUNDS.mm.n} on ${sub(c)}.`};
   if(ph==='q')return me?{...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,...timeLeft()}:{...base,s:'msg',h:`${c.name} is in the chair`,p:`Question ${H.qi+1} of ${ROUNDS.mm.n} on ${sub(c)}.`};
   if(ph==='reveal')return me?{...base,s:'verdict',ok:p.ok===true?'ok':p.ok===false?'bad':'none',delta:p.delta||0,correct:answer(),note:`${p.score} so far.`}:{...base,s:'msg',h:c.ok?'Correct!':'Not this time',p:`${c.name} has ${c.score} so far.`};
   return null;
@@ -1192,7 +1194,7 @@ function tutSlides(o){
   ];
   (o.lineup||[]).forEach((id,i,a)=>L.push({k:i===a.length-1?'The final round':`Round ${ROUND_WORDS[i]}`,t:ROUNDS[id].name,b:ROUND_TIPS[id],art:ROUND_ART[id]()}));
   if(o.mm)L.push({k:'Mastermind',t:'Pick your subject',b:'When the game starts, choose a <b>specialist subject</b> on your buzzer. Two players can share one.',art:`<div class="wcat">Specialist subject<b>Film</b></div><div class="chips"><i>History</i><i class="up">Film</i><i>Nature</i></div>`},
-    {k:'Mastermind',t:'In the chair',b:'One at a time, you get <b>ten questions</b> on your subject. A point for each one right. Quickest total time splits a tie.',art:mpod(145,150,2,'Sam','lit','7')+'<div class="tpen" style="color:var(--cream)">7 out of 10</div>'});
+    {k:'Mastermind',t:'In the chair',b:'One at a time, you get <b>ten questions</b> on your subject. <b>200 points</b> for each one right. Quickest total time splits a tie.',art:mpod(145,150,2,'Sam','lit','1400')+'<div class="tpen" style="color:var(--cream)">7 out of 10</div>'});
   if(o.toddler)L.push({k:'Watch out',t:'The toddler strikes',b:'Our youngest contestant can <b>splat</b>, freeze or jumble any player they like. Then they have to wait a little.',
      art:mpod(145,150,2,'Sam','lit','400')+'<div class="tpie"></div><div class="tsplat"></div><div class="dl" style="left:160px;top:282px;color:var(--coral);animation-delay:1.7s">−150</div>'});
   L.push(o.role==='host'
@@ -1351,7 +1353,7 @@ function renderHost(){
     seg('Length','length',[[0,'Short'],[1,'Standard'],[2,'Long']])+
     `<div class="setting wide"><span>Questions from</span><div class="chks">${QSETS.map(([v,t])=>`<label><input type="checkbox" data-qs="${v}" ${H.settings.sets.includes(v)?'checked':''}>${t}</label>`).join('')}</div></div>`+
     `<div class="setting wide"><span>Running order</span><span class="lineup">${H.lineup.map(id=>esc(ROUNDS[id].name)).join(' \u00b7 ')}</span><button type="button" class="hb" id="bShuffle">Shuffle</button></div>`+
-    (MODE==='studio'?seg('Robot players','bots',[[true,'On'],[false,'Off']]):'')+
+    (MODE==='studio'?seg('Robot players','bots',[0,1,2,3,4,5].map(n=>[n,n?String(n):'None'])):'')+
     seg('Sound','sound',[[true,'On'],[false,'Off']])+
     `<div class="setting"><span>Questions</span><button type="button" class="hb" id="bReset">Forget asked questions</button>${H.flagged.length?`<button type="button" class="hb" id="bCopyFlags">Copy ${H.flagged.length} flagged</button>`:''}</div>`;
   if(lobby&&H.settings.game==='mm')$('#settings').querySelectorAll('[aria-label="Length"],.chks,#bShuffle').forEach(e=>e.closest('.setting').remove());
@@ -1512,13 +1514,14 @@ function buildPads(){
   if(pads.length===want&&pads.botsSetting===H.settings.bots&&pads.role===H.settings.role)return;
   if(H.phase!=='lobby'&&pads.length)return;
   const grid=$('#pads');
+  if(pads.length&&pads.botsSetting!==H.settings.bots){const gone=pads.filter(p=>p.bot).map(p=>p.pid);H.players=H.players.filter(p=>!gone.includes(p.id))}
   pads.forEach(p=>{p.dead=true;clearTimeout(p.botT)});
   grid.innerHTML='';fits.splice(1);
   pads=[];
   for(let n=0;n<6;n++){
     const cell=document.createElement('div');cell.className='padcell';grid.appendChild(cell);
     const human=n===0&&H.settings.role==='play';
-    pads.push(new Pad(cell,'p'+(n+1),{n,label:human?'Pad 1 · you':`Pad ${n+1}`,name:DEFAULT_NAMES[n],bot:H.settings.bots&&!human}));
+    pads.push(new Pad(cell,'p'+(n+1),{n,label:human?'Pad 1 · you':`Pad ${n+1}`,name:DEFAULT_NAMES[n],bot:!human&&n-(H.settings.role==='play'?1:0)<H.settings.bots}));
   }
   if(H.settings.toddler){const cell=document.createElement('div');cell.className='padcell';grid.appendChild(cell);pads.push(new Pad(cell,'tod',{label:'Toddler',toddler:true}))}
   pads.botsSetting=H.settings.bots;pads.role=H.settings.role;
