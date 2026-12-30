@@ -491,10 +491,10 @@ const ORD=n=>n+(['th','st','nd','rd'][(n%100>>3^1&&n%10)]||'th');
 
 /* ============ question bank (lightly scrambled so the answers aren't readable in the source) ============ */
 const BANK_DATA="__BANK__";
-const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge',kids:'Bluey & Duggee',nature:'Nature',xmusic:'Christmas Music',animals:'Animals for Children',peep:'Peep Show',modfam:'Modern Family',beer:'British Beers',titanic:'Titanic',rhw:'The Real Housewives'};
+const CATS={hist:'History',geo:'Geography',tv:'TV & Radio',film:'Film',music:'Pop Music',food:'Food & Drink',words:'Books & Words',sci:'Science & Nature',xmas:'Christmas & Miscellany',ap:'Alan Partridge',nature:'Nature',xmusic:'Christmas Music',peep:'Peep Show',titanic:'Titanic',rhw:'The Real Housewives'};
 // question sets, ticked in the lobby: the general categories and the themed sets (each its own category, split into subcategories).
 // Food & Drink was a general category until 2026-12-25; its questions now make one set with the themed food questions
-const THEMES=['food','nature','xmusic','animals','ap','peep','modfam','kids','beer','titanic','rhw'],
+const THEMES=['food','nature','xmusic','ap','peep','titanic','rhw'],
   QSETS=[['general','General knowledge'],...THEMES.map(c=>[c,CATS[c]])];
 function inSet(q){return H.settings.sets.includes(THEMES.includes(q.c)?q.c:'general')}
 function onlyTheme(q){return H.settings.sets.length===1&&H.settings.sets[0]===q.c}
@@ -557,7 +557,7 @@ setInterval(()=>{const n=performance.now(),dt=Math.min(n-Clock.last,250);Clock.l
    Messages up:   {t:'hello'|'join'|'ans'|'bet'|'choose'|'ready'|'chaos'|'ping', ...}
    Messages down: a complete view of that player's screen (see padView), so a rejoin just resends it. */
 const JOIN_CODE=LAN.takeHash('#pad'),HASH=location.hash.slice(1); // a code from the projector's QR, taken out of the address
-const MODE=JOIN_CODE?'pad':['host','pad','toddler'].includes(HASH)?HASH:'studio';
+const MODE=JOIN_CODE?'pad':['host','pad'].includes(HASH)?HASH:'studio';
 function makeLoopback(onHostMsg){
   const guests=new Map(),LAT=()=>rnd(5,25);
   return {
@@ -639,7 +639,7 @@ const TOD_RECHARGE=25000;
 const DEFAULT_NAMES=['Pat','Chris','Sam','Jo','Alex','Viv'];
 
 const H={phase:'lobby',players:[],ri:-1,qi:0,q:null,qStart:0,qDur:15000,answers:{},gen:0,next:null,banner:null,chooser:null,cracker:null,lineup:[],
-  settings:Object.assign({role:'play',length:1,sets:['general','food'],toddler:true,bots:true,sound:true},store.get('qb.settings',{})),
+  settings:Object.assign({role:'play',length:1,sets:['general','food'],toddler:false,bots:true,sound:true},store.get('qb.settings',{}),{toddler:false}),
   flagged:store.get('qb.flagged',[]),lastTick:0,tod:{readyAt:0,n:0},fxSeq:0};
 // settings saved before the checkboxes held one choice, qs: general, ap or mix (both)
 if(H.settings.qs){H.settings.sets={general:['general'],ap:['ap'],mix:['general','ap']}[H.settings.qs]||['general'];delete H.settings.qs}
@@ -1260,12 +1260,11 @@ function renderHost(){
     seg('Length','length',[[0,'Short'],[1,'Standard'],[2,'Long']])+
     `<div class="setting wide"><span>Questions from</span><div class="chks">${QSETS.map(([v,t])=>`<label><input type="checkbox" data-qs="${v}" ${H.settings.sets.includes(v)?'checked':''}>${t}</label>`).join('')}</div></div>`+
     `<div class="setting wide"><span>Running order</span><span class="lineup">${H.lineup.map(id=>esc(ROUNDS[id].name)).join(' \u00b7 ')}</span><button type="button" class="hb" id="bShuffle">Shuffle</button></div>`+
-    seg('Toddler button','toddler',[[true,'On'],[false,'Off']])+(H.settings.toddler?`<p class="setnote">The toddler’s phone has a button for each player. A tap throws a custard pie (−150), freezes their buttons or jumbles their answers, then recharges for ${TOD_RECHARGE/1000} s.${MODE==='host'?' To make a phone the toddler’s, tap <b>This is the toddler’s phone</b> after scanning.':''}</p>`:'')+
     (MODE==='studio'?seg('Robot players','bots',[[true,'On'],[false,'Off']]):'')+
     seg('Sound','sound',[[true,'On'],[false,'Off']])+
     `<div class="setting"><span>Questions</span><button type="button" class="hb" id="bReset">Forget asked questions</button>${H.flagged.length?`<button type="button" class="hb" id="bCopyFlags">Copy ${H.flagged.length} flagged</button>`:''}</div>`;
   $('#note').textContent=lobby
-    ?(MODE==='host'?'Buzzers: open this page in more windows with #pad at the end of the address (#toddler for the toddler). ':'')+(qm?'Quizmaster: you don’t play or score. You can skip and flag questions, and tap a podium to adjust a score by 100.':`Playing: you’re a contestant${MODE==='studio'?' on pad 1':''}. Nothing on this screen shows an answer before everyone else sees it.`)
+    ?(MODE==='host'?'Buzzers: open this page in more windows with #pad at the end of the address. ':'')+(qm?'Quizmaster: you don’t play or score. You can skip and flag questions, and tap a podium to adjust a score by 100.':`Playing: you’re a contestant${MODE==='studio'?' on pad 1':''}. Nothing on this screen shows an answer before everyone else sees it.`)
     :(qm?'Tap a podium: +100. Long-press: −100.':'');
 }
 document.addEventListener('click',e=>{
@@ -1360,7 +1359,7 @@ class Pad{
     let body='';
     if(v.s==='join'){const id='nm-'+this.pid,nm=this.opts.solo?store.get('qb.name',''):this.opts.name;body=`<div class="msg"><h2>Quizbuzz</h2><p>What’s your name?</p></div><input id="${id}" maxlength="12" value="${esc(nm)}" placeholder="Your name" autocomplete="off" aria-label="Your name"><button type="button" class="go">Take my place</button>`}
     else if(v.s==='msg')body=`<div class="msg${v.race||v.board?' tight':''}"><h2>${esc(v.h||'')}</h2><p>${esc(v.p||'')}</p></div>`+padRace(v)+padBoard(v);
-    else if(v.s==='rtcjoin')body=`<div class="msg"><h2>Quizbuzz</h2><p>You’ve found the studio.</p></div><button type="button" class="go" data-rtc="player">Join the game</button><button type="button" class="tnav ghost" data-rtc="tod">This is the toddler’s phone</button>`;
+    else if(v.s==='rtcjoin')body=`<div class="msg"><h2>Quizbuzz</h2><p>You’ve found the studio.</p></div><button type="button" class="go" data-rtc="player">Join the game</button>`;
     else if(v.s==='reply'){el.classList.add('replyv');body=`<img class="rqr" src="${v.qr}" alt="Reply code"><p class="rq">Hold this up to the iPad’s camera</p><button type="button" class="rcopy" data-copy>Copy code as text</button>`}
     else if(v.s==='lost')body=`<div class="msg"><h2>Lost the studio</h2><p>To get back in, with your podium and score:</p><ol class="steps"><li>Ask the host to tap <b>Join code</b> on the iPad</li><li>Scan it with your phone’s camera</li><li>Tap <b>Join the game</b></li></ol></div>`;
     else if(v.s==='tut'&&v.ready)body=`<div class="msg"><h2>Ready!</h2><p>Your podium has a tick. The game starts when the host presses Start.</p></div><button type="button" class="tnav ghost" data-tut="again">Read the rules again</button>`;
