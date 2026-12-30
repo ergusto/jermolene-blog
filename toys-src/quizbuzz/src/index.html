@@ -914,6 +914,13 @@ const mmSubjects=who=>Object.keys(CATS).filter(c=>mmLevels(c,who).some(l=>l.open
 const mmSub=p=>CATS[p.subject]+(p.level==null?'':' · '+MM_LEVELS.find(l=>l[0]===p.level)[1]);
 const mmRank=p=>1+H.players.filter(q=>q.score>p.score||(q.score===p.score&&q.mmMs<p.mmMs)).length;
 const mmSorted=()=>H.players.slice().sort((a,b)=>mmRank(a)-mmRank(b)||a.seat-b.seat);
+// Random keeps to the mix the question brief aims for, however many questions a subject has at each level
+const MM_MIX={1:35,2:45,3:20};
+function mmRandomLevel(c){
+  const left=[1,2,3].filter(d=>Bank.all.some(q=>q.c===c.subject&&q.d===d&&!H.mm.asked.has(q.id)));
+  let at=Math.random()*left.reduce((sum,d)=>sum+MM_MIX[d],0);
+  return left.find(d=>(at-=MM_MIX[d])<0)||left[left.length-1];
+}
 function startMastermind(){
   H.players.forEach(p=>Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,ready:false,subject:null,level:null,mmMs:0,mmRight:0,mmDone:false}));
   H.mm={chair:null,asked:new Set()};H.q=null;H.qi=0;
@@ -945,6 +952,7 @@ function mmNextChair(){
   setPhase('intro');SFX.fanfare();sync();autoNext(5000,mmAsk);
 }
 function mmAsk(){
+  const c=P(H.mm.chair);ROUNDS.mm.diffs=[c.level||mmRandomLevel(c)];
   freshQuestion();H.mm.asked.add(H.q.id);
   H.qDur=ROUNDS.mm.dur;setPhase('q');H.qStart=Clock.v;sync();later(H.qDur,reveal);
 }
