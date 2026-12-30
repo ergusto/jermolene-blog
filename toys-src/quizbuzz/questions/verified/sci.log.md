@@ -95,3 +95,5 @@
 - What is a young eel called?… — glass eels become elvers (young eels) — https://en.wikipedia.org/wiki/Eel
 
 Dropped: none after checking. Sources are the Wikipedia pages listed, read as raw page text.
+
+Replaced after the set check: "How many legs does an insect have?" duplicated a themed question, so it became "An insect's body is divided into how many main sections?" (three: head, thorax, abdomen): https://en.wikipedia.org/wiki/Insect
