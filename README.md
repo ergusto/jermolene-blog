@@ -8,8 +8,6 @@ Quiz features that aren't in [Jermolene/blog](https://github.com/Jermolene/blog)
 - **Fewer question sets:** no Bluey & Duggee, Animals for Children, Modern Family or British Beers.
 - **Toddler button switched off:** the code is still there.
 
-Offered upstream and waiting: the Titanic set about the 1997 film ([pull request 7](https://github.com/Jermolene/blog/pull/7)).
-
 This is the source code for my blog which you will find at http://jermolene.com.
 
 It is created using TiddlyWiki running under Node.js, generating static HTML files that are hosted on GitHub Pages (for a while the site was generated via Xememex and hosted on Amazon S3).
