@@ -7,6 +7,8 @@ Quiz features that aren't in [Jermolene/blog](https://github.com/Jermolene/blog)
 - **Subject label on phones:** the subject shows above every question.
 - **Fewer question sets:** no Bluey & Duggee, Animals for Children, Modern Family or British Beers.
 - **Toddler button switched off:** the code is still there.
+- **Music: 60s to Now:** a 100-question subject pitched at people born in the early 1990s.
+- **Early 90s retune (temporary):** 124 older-audience questions are swapped for ones that generation would know.
 
 Offered upstream and waiting: the Titanic set about the 1997 film ([pull request 7](https://github.com/Jermolene/blog/pull/7)).
 
