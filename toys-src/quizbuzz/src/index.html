@@ -986,7 +986,7 @@ function mmPadView(p,base,answer){
   if(!c)return null;
   if(ph==='intro')return {...base,s:'msg',h:me?'You’re in the chair':`${c.name} is in the chair`,p:me?`Ten questions on ${sub(p)}. Answer on this buzzer.`:`Specialist subject: ${sub(c)}.`};
   if(ph==='mmdone')return {...base,s:'msg',h:me?`${p.score} points`:`${c.name} scored ${c.score}`,p:`${c.mmRight} out of ${ROUNDS.mm.n} on ${sub(c)}.`};
-  if(ph==='q')return me?{...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,perm:p.perm,frozenMs:Math.max(0,(p.frozenUntil||0)-Clock.v),qn:`Question ${H.qi+1} of ${ROUNDS.mm.n}`,...timeLeft()}:{...base,s:'msg',h:`${c.name} is in the chair`,p:`Question ${H.qi+1} of ${ROUNDS.mm.n} on ${sub(c)}.`};
+  if(ph==='q')return me?{...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,perm:p.perm,frozenMs:Math.max(0,(p.frozenUntil||0)-Clock.v),qn:`${catName(H.q)} · Question ${H.qi+1} of ${ROUNDS.mm.n}`,...timeLeft()}:{...base,s:'msg',h:`${c.name} is in the chair`,p:`Question ${H.qi+1} of ${ROUNDS.mm.n} on ${sub(c)}.`};
   if(ph==='reveal')return me?{...base,s:'verdict',ok:p.ok===true?'ok':p.ok===false?'bad':'none',delta:p.delta||0,correct:answer(),note:`${p.score} so far.`}:{...base,s:'msg',h:c.ok?'Correct!':'Not this time',p:`${c.name} has ${c.score} so far.`};
   return null;
 }
@@ -1030,7 +1030,7 @@ function padView(p){
     if(r.id==='lives'&&p.out)return {...base,s:'msg',h:'You’re out',p:'No hearts left. Cheer on the others!'};
     if(r.id==='cracker'&&p.id!==H.cracker.holder)return {...base,s:'watch',p:`${P(H.cracker.holder).name} has the cracker!`};
     return {...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,x2:p.mult===2,perm:p.perm,...timeLeft(),worth:r.id==='count'&&!p.ans,holder:r.id==='cracker',
-      frozenMs:Math.max(0,(p.frozenUntil||0)-Clock.v),bet:r.id==='wager'?p.bet:0};
+      frozenMs:Math.max(0,(p.frozenUntil||0)-Clock.v),bet:r.id==='wager'?p.bet:0,qn:catName(H.q)};
   }
   if(ph==='reveal'){
     const ok=p.ok;let note='';
