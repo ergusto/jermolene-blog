@@ -10,6 +10,8 @@ const FONTS = [['Shrikhand', 400, 'fontsource-shrikhand-5.3.0/package/files/shri
   ['Michroma', 400, 'fontsource-michroma-5.3.0/package/files/michroma-latin-400-normal.woff2'],
   ...[400, 500, 600, 700, 800].map(w => ['Jost', w, `fontsource-jost-5.3.0/package/files/jost-latin-${w}-normal.woff2`])];
 const readJSON = async p => JSON.parse(await readFile(p, 'utf8'));
+// ergusto.com is tuned for players born in the early 1990s for now: questions marked for another audience stay in the files but out of the bank
+const NOT_FOR_NOW = 'older';
 const tryJSON = p => readJSON(p).catch(e => {if (e.code === 'ENOENT') return []; throw e;});
 
 // the bank from questions/verified (or QB_BANK), deduplicated, XOR-scrambled with the key so answers aren't readable in the source
@@ -18,6 +20,7 @@ export async function bank(dir) {
   for (const c of CATS) {
     const items = [...await readJSON(join(src, c + '.json')), ...await tryJSON(join(src, c + '.pending.json')), ...await tryJSON(join(src, c + '.unverified.json'))];
     items.forEach((it, i) => {
+      if (it.audience === NOT_FOR_NOW) return;
       const a = it.a;
       if (a.length !== 4 || new Set(a).size !== 4 || ![0, 1, 2, 3].includes(it.k) || ![1, 2, 3].includes(it.d)) throw new Error(`bad question ${c} ${i}: ${JSON.stringify(it)}`);
       const key = it.q.trim().toLowerCase();
@@ -32,6 +35,7 @@ export async function bank(dir) {
   for (const f of (await readdir(tdir)).filter(f => f.endsWith('.json')).sort()) {
     const t = await readJSON(join(tdir, f));
     t.questions.forEach((it, i) => {
+      if (it.audience === NOT_FOR_NOW) return;
       const a = [it.answer, ...it.wrong].map(s => s.trim()), d = it.d || 2;
       if (a.length !== 4 || new Set(a).size !== 4 || ![1, 2, 3].includes(d)) throw new Error(`bad question ${f} ${i}: ${JSON.stringify(it)}`);
       const key = it.question.trim().toLowerCase();

@@ -106,3 +106,29 @@ Added 21 easy, 27 medium, 12 hard. Each line: question start, fact checked, sour
 
 ## 2026-12-30: replacements after review
 - "In 'It's a Wonderful Life', what is the guardian angel's first name?" → "In 'It's a Wonderful Life', in which town does George Bailey live?" (Bedford Falls): George Bailey's home town in the film is Bedford Falls. https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life
+
+## 2026-12-31: retuned for players born in the early 1990s
+
+Marked `"audience": "older"` (7: 2 easy, 3 medium, 2 hard):
+- "Which duo's 1977 Christmas show had newsreaders singing": a single 1977 broadcast, before their time.
+- "How many pence were in a pre-decimal shilling": pre-decimal money.
+- "In EastEnders on Christmas Day 1986": a 1986 soap plot.
+- "Which school choir had the 1980 Christmas No.1": a chart act that has not stayed in circulation.
+- "Which pre-decimal coin was nicknamed a 'tanner'": pre-decimal slang.
+- "What was a pre-decimal half-crown worth": pre-decimal money.
+- "In the 1971 Morecambe and Wise sketch, which concerto": a detail of a 1971 sketch.
+
+Left unmarked after thought: the guinea (still used in racing and auctions), 'Bring Me Sunshine' and 'Four Candles' (lasting fame), and the 1970s and 1980s Christmas No.1s that are still played every December.
+
+Added `"audience": "90s"` (7, same split):
+- "Which girl group had three UK Christmas No.1s in a row": Spice Girls, consecutive Christmas number ones 1996 to 1998. https://en.wikipedia.org/wiki/List_of_UK_singles_chart_Christmas_number_ones
+- "Which furry talking robot toy": Furby, launched October 1998, a "must-have" toy that Christmas. https://en.wikipedia.org/wiki/Furby
+- "Which song, covered for the film 'Donnie Darko'": Michael Andrews and Gary Jules's "Mad World" took the Christmas number one on 21 December 2003. https://en.wikipedia.org/wiki/Mad_World
+- "Which pop star played the waitress Astrid": Kylie Minogue as Astrid Peth in "Voyage of the Damned", BBC One, 25 December 2007. https://en.wikipedia.org/wiki/Voyage_of_the_Damned_(Doctor_Who)
+- "In 'The Nightmare Before Christmas' (1993), who is the Pumpkin King": Jack Skellington; Oogie Boogie is his rival. https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas
+- "Which boy band did Girls Aloud beat": One True Voice, from Popstars: The Rivals, lost the 2002 Christmas number one to Girls Aloud. https://en.wikipedia.org/wiki/One_True_Voice
+- "In 'Elf' (2003), in which New York department store": Buddy meets Jovie at Gimbels. https://en.wikipedia.org/wiki/Elf_(film)
+
+Not used: Bob the Builder's 2000 Christmas No.1 and Jim Carrey as the Grinch, because both names are already options in other questions.
+
+One new question repeated Pop Music's and the Christmas Music set's (the Spice Girls' three Christmas number ones) and was replaced with the family's destination in Home Alone, Paris (https://en.wikipedia.org/wiki/Home_Alone).

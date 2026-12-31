@@ -453,7 +453,8 @@
    "Anthony Buckeridge",
    "Frank Richards"
   ],
-  "k": 1
+  "k": 1,
+  "audience": "older"
  },
  {
   "c": "words",
@@ -1281,7 +1282,8 @@
    "John Betjeman",
    "Ted Hughes"
   ],
-  "k": 2
+  "k": 2,
+  "audience": "older"
  },
  {
   "c": "words",
@@ -2278,5 +2280,31 @@
    "Uffish"
   ],
   "k": 2
+ },
+ {
+  "c": "words",
+  "d": 2,
+  "q": "Which author wrote the Alex Rider teenage spy novels?",
+  "a": [
+   "Charlie Higson",
+   "Anthony Horowitz",
+   "Robert Muchamore",
+   "Darren Shan"
+  ],
+  "k": 1,
+  "audience": "90s"
+ },
+ {
+  "c": "words",
+  "d": 3,
+  "q": "Who illustrated the Tracy Beaker books?",
+  "a": [
+   "Quentin Blake",
+   "Tony Ross",
+   "Axel Scheffler",
+   "Nick Sharratt"
+  ],
+  "k": 3,
+  "audience": "90s"
  }
 ]

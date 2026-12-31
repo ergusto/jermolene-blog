@@ -127,3 +127,105 @@ Dropped or reworded:
 
 ## 2026-12-30: replacements after review
 - "Which pirate radio station began broadcasting from a ship in 1964?" → "Which Radio 1 DJ presented the long-running Our Tune feature?" (Simon Bates): Our Tune was presented by Simon Bates on his Radio 1 mid-morning show through the 1980s and early 1990s. https://en.wikipedia.org/wiki/Our_Tune
+
+## 2026-12-31: retuned for players born in the early 1990s
+
+43 questions marked `"audience": "older"` (6 easy, 24 medium, 13 hard) and 43 added with `"audience": "90s"` at the same difficulties. Nothing deleted or reworded.
+
+Marked (shows or presenters that ended before this group could have watched and have not stayed in circulation):
+- The Crossroads motel: 1960s–80s soap.
+- Who was the first host of Family Fortunes: Bob Monkhouse in 1980; they know Les Dennis and Vernon Kay.
+- Booby prize on 3-2-1: Dusty Bin, show ended 1988.
+- Blue Peter "Get down, Shep!": John Noakes, 1970s.
+- In Trumpton, Pugh, Pugh...: 1967 children's show.
+- Ivor the Engine: 1959 and 1970s.
+- The horse in Steptoe and Son: detail of a 1960s–70s sitcom.
+- Hi-de-Hi! was set at: ended 1988.
+- Who devised and first presented Desert Island Discs: Roy Plomley, died 1985.
+- Which of these was one of The Goons: 1950s radio.
+- Who presented Blockbusters: Bob Holness, original run ended 1993.
+- Who played Arthur Daley in Minder: 1979–94.
+- Coronation Street "muriel": Hilda Ogden left in 1987.
+- Phantom Flan Flinger: Tiswas, ended 1982.
+- Julian and Sandy: 1960s radio.
+- "It's Friday, it's five to five": Crackerjack, ended 1984.
+- Who presented That's Life!: ended 1994.
+- The Liverpool sitcom Bread: 1986–91.
+- This Is Your Life 1969 to 1987: Eamonn Andrews.
+- Opportunity Knocks: Hughie Green, to 1978.
+- Going for Gold: Henry Kelly, ended 1996.
+- Windy Miller: Camberwick Green, 1966.
+- The Price Is Right 1984 to 1988: Leslie Crowther.
+- Who ran around in a jumpsuit in Treasure Hunt: 1982–89.
+- The Galloping Gourmet: 1969–71.
+- A Question of Sport 1979 to 1997: David Coleman.
+- Which dog joined Blue Peter in 1962: Petra.
+- Rigsby in Rising Damp: 1974–78.
+- Parsley the Lion and Dill the Dog: The Herbs, 1968.
+- Multi-Coloured Swap Shop: 1976–82.
+- "Shut that door!": Larry Grayson.
+- Who played Alf Garnett: 1960s–70s.
+- "May your God go with you": Dave Allen.
+- Our Tune: Simon Bates, 1980s Radio 1.
+- 23 Railway Cuttings, East Cheam: Hancock, 1950s.
+- Saviour of TV-am in 1983: Roland Rat.
+- Call My Bluff 1967 to 1988: Robert Robinson.
+- The Navy Lark: radio, 1959–77.
+- Sounds of the 60s: Brian Matthew, Radio 2 for an older audience.
+- Wendy Craig as Ria Parkinson: Butterflies, 1978–83.
+- Reginald Perrin: 1970s.
+- One Man and His Dog original presenter: Phil Drabble.
+- Ready Steady Go! in 1963: Keith Fordyce.
+
+Considered and left: Mastermind and University Challenge's first hosts, Blankety Blank, Bergerac, Lovejoy, Play School, Button Moon, Mr Benn, Yes Minister, Taggart, Dallas (revived, repeated or still well known; unsure, so unmarked).
+
+Added (all checked against the Wikipedia extract API, en.wikipedia.org/w/api.php?action=query&prop=extracts):
+- Which Teletubby is red? (Po; d1): "Po ... She is red": https://en.wikipedia.org/wiki/Teletubbies
+- Reality show where viewers vote to evict housemates (Big Brother; d1): housemates evicted by public vote, last one wins: https://en.wikipedia.org/wiki/Big_Brother_(British_TV_series)
+- Dani Harmer in the Dumping Ground (The Story of Tracy Beaker; d1): Tracy (Dani Harmer); care home called "The Dumping Ground": https://en.wikipedia.org/wiki/The_Story_of_Tracy_Beaker_(TV_series) and https://en.wikipedia.org/wiki/Tracy_Beaker
+- Lives in a pineapple under the sea (SpongeBob SquarePants; d1): "lives in a submerged pineapple": https://en.wikipedia.org/wiki/SpongeBob_SquarePants
+- Ash's constant companion (Pikachu; d1): companion of Ash Ketchum in the anime: https://en.wikipedia.org/wiki/Pikachu
+- Town the Simpsons live in (Springfield; d1): https://en.wikipedia.org/wiki/The_Simpsons
+- Art Attack presenter 1990 to 2007 (Neil Buchanan; d2): presented throughout, 15 June 1990 to 19 May 2007: https://en.wikipedia.org/wiki/Art_Attack
+- Buffy's town (Sunnydale; d2): fictional Sunnydale, California: https://en.wikipedia.org/wiki/Buffy_the_Vampire_Slayer
+- Children drop an adult into gunge (Get Your Own Back; d2): winning child ejects the adult into a tank of gunge: https://en.wikipedia.org/wiki/Get_Your_Own_Back
+- Fun House presenter (Pat Sharp; d2): hosted by Pat Sharp, 1989–99: https://en.wikipedia.org/wiki/Fun_House_(British_game_show)
+- Will's surname in The Inbetweeners (McKenzie; d2): Will McKenzie narrates; the others are Cooper, Sutherland and Cartwright: https://en.wikipedia.org/wiki/The_Inbetweeners
+- Roy, Moss and Jen at Reynholm Industries (The IT Crowd; d2): https://en.wikipedia.org/wiki/The_IT_Crowd
+- Skins city (Bristol; d2): teenagers in Bristol through sixth form: https://en.wikipedia.org/wiki/Skins_(British_TV_series)
+- Sabrina's talking cat (Salem; d2): https://en.wikipedia.org/wiki/Sabrina_the_Teenage_Witch_(1996_TV_series)
+- Replaced Clarkson on Robot Wars (Craig Charles; d2): Clarkson presented the first series, Charles the rest of the original run: https://en.wikipedia.org/wiki/Robot_Wars_(TV_series)
+- Rose Tyler in 2005 (Billie Piper; d2): https://en.wikipedia.org/wiki/Rose_Tyler
+- Tommy's bossy cousin in Rugrats (Angelica; d2): Tommy's 3-year-old cousin: https://en.wikipedia.org/wiki/Angelica_Pickles
+- Jack Bauer's series (24; d2): https://en.wikipedia.org/wiki/Jack_Bauer
+- Walter White's subject (Chemistry; d2): high school chemistry teacher: https://en.wikipedia.org/wiki/Walter_White_(Breaking_Bad)
+- Words of House Stark (Winter Is Coming; d2): https://en.wikipedia.org/wiki/House_Stark
+- Radio 1 breakfast 2004 to 2012 (Chris Moyles; d2): 5 January 2004 to 14 September 2012: https://en.wikipedia.org/wiki/The_Chris_Moyles_Show
+- Blue Peter 1997 to 2008, longest-serving woman (Konnie Huq; d2): https://en.wikipedia.org/wiki/Konnie_Huq
+- Bernard's Watch (Stop time; d2): a boy who could stop time with a magic watch: https://en.wikipedia.org/wiki/Bernard%27s_Watch
+- Desperate Housewives street (Wisteria Lane; d2): https://en.wikipedia.org/wiki/Desperate_Housewives
+- TV Burp 2001 to 2012 (Harry Hill; d2): https://en.wikipedia.org/wiki/Harry_Hill%27s_TV_Burp
+- "Am I bovvered?" (Catherine Tate; d2): Lauren Cooper's catchphrase: https://en.wikipedia.org/wiki/The_Catherine_Tate_Show
+- Kel's drink (Orange soda; d2): https://en.wikipedia.org/wiki/List_of_Kenan_%26_Kel_characters
+- Round the Twist home (Lighthouse; d2): https://en.wikipedia.org/wiki/Round_the_Twist
+- Zoe Ball and Jamie Theakston (Live & Kicking; d2): https://en.wikipedia.org/wiki/Live_%26_Kicking
+- Fresh Prince's home city (Philadelphia; d2): born and raised in West Philadelphia: https://en.wikipedia.org/wiki/The_Fresh_Prince_of_Bel-Air
+- First X Factor winner, 2004 (Steve Brookstein; d3): https://en.wikipedia.org/wiki/The_X_Factor_(British_TV_series)_series_1
+- First UK Millionaire winner, 2000 (Judith Keppel; d3): https://en.wikipedia.org/wiki/Judith_Keppel
+- First Strictly winner, 2004 (Natasha Kaplinsky; d3): https://en.wikipedia.org/wiki/Strictly_Come_Dancing_series_1
+- Marc Riley's nickname (Lard; d3): Mark Radcliffe (Mark) and Marc Riley (Lard), Radio 1 1991–2004: https://en.wikipedia.org/wiki/Mark_and_Lard
+- Rosie and Jim's narrowboat (Ragdoll; d3): https://en.wikipedia.org/wiki/Rosie_and_Jim
+- Art Attack's stone bust (The Head; d3): "The Head" was a puppet stone bust: https://en.wikipedia.org/wiki/Art_Attack
+- Life on Mars year (1973; d3): hit by a car in 2006, wakes in 1973: https://en.wikipedia.org/wiki/Life_on_Mars_(British_TV_series)
+- Lost flight number (815; d3): Oceanic Airlines Flight 815: https://en.wikipedia.org/wiki/Lost_(TV_series)
+- Classic FM launch year (1992; d3): first air date 7 September 1992: https://en.wikipedia.org/wiki/Independent_National_Radio
+- Scrubs hospital (Sacred Heart; d3): https://en.wikipedia.org/wiki/Scrubs_(TV_series)
+- Bernard Black (Dylan Moran; d3): https://en.wikipedia.org/wiki/Black_Books
+- Don Draper's agency (Sterling Cooper; d3): https://en.wikipedia.org/wiki/Mad_Men
+- Saved by the Bell school (Bayside; d3): Bayside High School: https://en.wikipedia.org/wiki/Saved_by_the_Bell
+
+Dropped or reworded while checking:
+- Gladiators' Wolf as the pantomime villain: the page confirmed the name but not the description, so dropped for the Fresh Prince question.
+- Big Brother's Diary Room: not in the extract, so the question asks about eviction votes instead.
+- Classic FM as "first national commercial station": not stated in the source, so the question asks the launch year.
+- Wrong options were chosen from other shows, later winners or other cast members; they were not each looked up.

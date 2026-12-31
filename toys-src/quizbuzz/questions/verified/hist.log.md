@@ -89,3 +89,26 @@ Dropped or changed before writing
 - "Which Stephenson locomotive won the Rainhill Trials in 1829?" → "In 1954, who ran the first mile in under four minutes?" (Roger Bannister): Roger Bannister ran the first sub-four-minute mile on 6 May 1954 at Iffley Road, Oxford; Chataway and Brasher were his pacemakers. https://en.wikipedia.org/wiki/Roger_Bannister
 - "Which Anglo-French supersonic airliner first flew in 1969?" → "According to legend, Lady Godiva rode on horseback through which city?" (Coventry): The legend, dating to at least the 13th century, has Lady Godiva riding through the streets of Coventry. https://en.wikipedia.org/wiki/Lady_Godiva
 - "The world's first major iron bridge, opened in 1781, crosses which river?" → "Which tea clipper, launched in 1869, is on display at Greenwich?" (Cutty Sark): Cutty Sark, a tea clipper built at Dumbarton in 1869, has been in permanent dry dock at Greenwich since 1954. https://en.wikipedia.org/wiki/Cutty_Sark
+
+## 2026-12-31: retuned for players born in the early 1990s
+
+Marked "older" (7)
+- How many old pennies made a shilling (easy): pre-decimal money.
+- Which pre-decimal coin was worth two shillings (medium): pre-decimal money.
+- In pre-decimal money, how much was a guinea worth (medium): pre-decimal money.
+- Which Prime Minister was nicknamed 'Supermac' (medium): a politician's nickname from the late 1950s.
+- Whom did Margaret Thatcher replace as Conservative leader in 1975 (medium): 1970s party politics remembered from the news.
+- Whom did James Callaghan succeed as Prime Minister in 1976 (medium): same.
+- Harold Wilson was MP for which constituency (hard): depends on following 1960s–70s politics.
+
+Left unmarked on purpose: the farthing, decimal day 1971, Suez, the EEC questions, the 1977 Silver Jubilee, the 1969 investiture and Treetops, as school-type or still widely known.
+
+Added "90s" (7)
+- Easy. Which part of the UK voted in a 2014 referendum: Scotland, 18 September 2014, No won with 55.3%. https://en.wikipedia.org/wiki/2014_Scottish_independence_referendum
+- Medium. 'Wobbly Bridge': the Millennium Bridge, a Thames footbridge opened 10 June 2000 and nicknamed for its sway. https://en.wikipedia.org/wiki/Millennium_Bridge,_London
+- Medium. Smoking ban in England: in force July 2007 (Scotland 2006, so 2006 is not offered as an option). https://en.wikipedia.org/wiki/Smoking_bans_in_the_United_Kingdom
+- Medium. 2010 coalition: Conservatives and Liberal Democrats under Cameron and Clegg. https://en.wikipedia.org/wiki/Cameron%E2%80%93Clegg_coalition
+- Medium. Blair's deputy: John Prescott, Deputy Prime Minister 1997–2007. https://en.wikipedia.org/wiki/John_Prescott
+- Medium. Blair first became Prime Minister in 1997, serving to 2007. https://en.wikipedia.org/wiki/Tony_Blair
+- Hard. First First Minister of Scotland: Donald Dewar, 1999 until 2000. https://en.wikipedia.org/wiki/Donald_Dewar
+- Wrong options not separately searched: Mandelson, Cook and Straw never held the deputy's post; Salmond, McConnell and McLeish were later First Ministers.

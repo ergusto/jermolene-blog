@@ -93,3 +93,8 @@ All 9 treated as RISKY and verified.
 - "At which Welsh castle was Prince Charles's 1969 investiture held?" → "Which Derbyshire town is known for its church's crooked spire?" (Chesterfield): Chesterfield Parish Church (St Mary and All Saints), Chesterfield, Derbyshire, is best known for its twisted and leaning spire. https://en.wikipedia.org/wiki/Church_of_St_Mary_and_All_Saints,_Chesterfield
 - "Jodrell Bank Observatory is in which county?" → "Which city is home to the medieval street called the Shambles?" (York): The Shambles is a historic street in York with preserved medieval buildings. https://en.wikipedia.org/wiki/The_Shambles
 - "Which cathedral city was the destination of Chaucer's pilgrims?" → "The Royal Liver Building stands on which city's waterfront?" (Liverpool): The Royal Liver Building is at the Pier Head, Liverpool, one of the Three Graces on the city's waterfront. https://en.wikipedia.org/wiki/Royal_Liver_Building
+
+## 2026-12-31: retuned for players born in the early 1990s
+- Marked: none. All 194 questions are school-type or still-current geography (rivers, counties, capitals, landmarks, nicknames), none depending on pre-1990 popular culture.
+- Closest calls, left unmarked: "The old Great North Road…" (A1), the two Shipping Forecast questions, "Which loch has 'bonnie, bonnie banks'…", "What did Southern Rhodesia become in 1980?", "Which country was formerly called Ceylon?". All are history or still in circulation.
+- Added: none, as nothing was marked.

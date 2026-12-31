@@ -102,3 +102,14 @@ Replaced after the set check: "How many legs does an insect have?" duplicated a 
 - "Which is the tallest animal in the world?" → "Which fabric is made from the cocoons of moth caterpillars?" (Silk): Silk is most commonly produced from the cocoons of insect larvae, chiefly the mulberry silkworm, the caterpillar of the moth Bombyx mori. https://en.wikipedia.org/wiki/Silk
 - "Which is the fastest land animal?" → "What do we call an animal that eats only plants?" (Herbivore): A herbivore is an animal that eats mostly or exclusively plant material. https://en.wikipedia.org/wiki/Herbivore
 - "What do giant pandas mainly eat?" → "How many sides does a hexagon have?" (Six): A hexagon is a six-sided polygon. https://en.wikipedia.org/wiki/Hexagon
+
+## 2026-12-31: retuned for players born in the early 1990s
+Marked `"audience": "older"` (3, all medium):
+- "Which inventor launched the C5…": a 1985 product flop, known mainly to people who were around for it.
+- "Trevor Baylis is best known for…": a 1990s TV-era inventor whose name has faded.
+- "Which company built the BBC Micro?": a 1980s home computer maker, gone before this group used computers.
+
+Added `"audience": "90s"` (3, all medium):
+- Which car-sized rover landed on Mars… — Curiosity landed in Gale crater on 6 August 2012; Spirit and Opportunity landed in January 2004, Sojourner in July 1997 — https://en.wikipedia.org/wiki/Curiosity_(rover)
+- In which year did Apple's first iPhone… — announced 9 January 2007, released 29 June 2007 — https://en.wikipedia.org/wiki/IPhone_(1st_generation)
+- What does USB stand for? — Universal Serial Bus, introduced 1996 — https://en.wikipedia.org/wiki/USB

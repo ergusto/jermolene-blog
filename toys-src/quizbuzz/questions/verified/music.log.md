@@ -117,3 +117,66 @@ Dropped or changed before adding
 - Steve Marriott "was the singer in": the article says co-founded rather than naming him the singer outright, so the question says co-founded.
 - Thompson Twins named after Tintin characters: too guessable to be honestly hard, left out.
 - Left out because the answer is already named in another question's wording: ABBA, Slade, Bee Gees, Take That, Oasis, The Smiths, David Bowie and similar.
+
+## 2026-12-31: retuned for players born in the early 1990s
+Marked `"audience": "older"` (20: 2 easy, 10 medium, 8 hard). Nothing deleted.
+
+Easy
+- Who won Eurovision for the UK in 1967: Sandie Shaw, a 1960s chart act not in circulation for this group
+- Which dance troupe was a Top of the Pops fixture: Pan's People, 1970s TV memory
+
+Medium
+- Which comedian had the 1971 Christmas number one 'Ernie': Benny Hill novelty hit
+- Which group won Eurovision for the UK in 1976: Brotherhood of Man, forgotten chart act
+- Where did Cliff Richard's 'Congratulations' finish: 1968 Eurovision placing
+- What was Lulu's joint-winning Eurovision song: 1969 song title
+- A cover of which Led Zeppelin song was the 1970s Top of the Pops theme: needs to have watched it then
+- Vince Clarke and Alison Moyet: Yazoo, early-1980s duo whose name has faded
+- The Bay City Rollers came from: 1970s teen craze
+- Mary Hopkin found fame: Opportunity Knocks, 1968
+- Which BBC Two music show did 'Whispering' Bob Harris present: 1970s presenter and show
+- Jools Holland and Paula Yates: The Tube, 1980s Channel 4 show
+
+Hard
+- Which choir had the 1980 Christmas number one: St Winifred's School Choir
+- Which novelty hit kept Ultravox's 'Vienna' off number one: Shaddap You Face, 1981
+- Mary Hopkin's 1968 number one was released on which label
+- Who was the original presenter of 'Juke Box Jury': David Jacobs, 1959 presenter
+- Mark King was the bassist: Level 42, 1980s chart act
+- Roland Gift was the singer: Fine Young Cannibals, 1980s chart act
+- Who had a 1969 number one with 'Where Do You Go To (My Lovely)?': Peter Sarstedt
+- Engelbert Humperdinck was born with which name
+
+Added `"audience": "90s"` (20, same split). Checked against the current text of each Wikipedia article (MediaWiki API).
+
+Easy
+- Which girl group had hits with 'Survivor' and 'Bootylicious': Destiny's Child; the title track and Bootylicious were singles from the 2001 album Survivor: https://en.wikipedia.org/wiki/Survivor_(Destiny%27s_Child_album) and https://en.wikipedia.org/wiki/Bootylicious
+- Which band's debut single ... 'Mr Brightside': the Killers' debut single, first released 29 September 2003: https://en.wikipedia.org/wiki/Mr._Brightside
+
+Medium
+- Which X Factor winner ... 'A Moment Like This': Leona Lewis, Christmas number one for 2006: https://en.wikipedia.org/wiki/A_Moment_Like_This
+- Which band's 'Killing in the Name': Rage Against the Machine, 2009 Christmas number one after a campaign against The X Factor: https://en.wikipedia.org/wiki/Killing_in_the_Name
+- Which Sheffield band's 2006 debut album: Arctic Monkeys, released 23 January 2006: https://en.wikipedia.org/wiki/Whatever_People_Say_I_Am,_That%27s_What_I%27m_Not
+- Which girl group ... 'Whole Again': Atomic Kitten, debuted at UK number one and stayed four weeks: https://en.wikipedia.org/wiki/Whole_Again
+- Eminem's 2000 single 'Stan': samples the opening lines of Dido's 'Thank You'; released 20 November 2000: https://en.wikipedia.org/wiki/Stan_(song)
+- Which Russian duo ... 'All the Things She Said': t.A.T.u., the first Russian act to reach number one in the UK: https://en.wikipedia.org/wiki/All_the_Things_She_Said
+- Which UK garage group ... '21 Seconds': So Solid Crew, UK number one in August 2001: https://en.wikipedia.org/wiki/21_Seconds
+- Which rapper won the 2003 Mercury Prize: Dizzee Rascal with Boy in da Corner: https://en.wikipedia.org/wiki/Boy_in_da_Corner
+- Which Scottish band ... 'Take Me Out': Franz Ferdinand, January 2004, UK number three: https://en.wikipedia.org/wiki/Take_Me_Out_(song)
+- Which boy band represented the UK at Eurovision in 2011: Blue, with 'I Can', 11th: https://en.wikipedia.org/wiki/Blue_(English_group)
+
+Hard
+- Gary Jules's 'Mad World': recorded with Michael Andrews for Donnie Darko (2001); 2003 Christmas number one: https://en.wikipedia.org/wiki/Mad_World
+- Who won the first series of The X Factor: Steve Brookstein; G4 were runners-up: https://en.wikipedia.org/wiki/The_X_Factor_(British_TV_series)_series_1
+- In 2006, which song became the first UK number one on download sales alone: 'Crazy' by Gnarls Barkley: https://en.wikipedia.org/wiki/Crazy_(Gnarls_Barkley_song)
+- Kaiser Chiefs took their name: from the South African club Kaizer Chiefs: https://en.wikipedia.org/wiki/Kaiser_Chiefs
+- Charlie Simpson left Busted in 2005: to concentrate on Fightstar: https://en.wikipedia.org/wiki/Charlie_Simpson
+- What was the title of The Streets' 2002 debut album: Original Pirate Material, 25 March 2002: https://en.wikipedia.org/wiki/Original_Pirate_Material
+- Crazy Frog's 'Axel F': beat Coldplay's 'Speed of Sound', which peaked at two: https://en.wikipedia.org/wiki/Speed_of_Sound_(song)
+- Which founder member left Sugababes in 2001: Siobhán Donaghy: https://en.wikipedia.org/wiki/Siobh%C3%A1n_Donaghy
+
+Notes
+- 'Whole Again' has no year in the question: the page read gave the chart run but not its date.
+- Wrong options were not each looked up; they are ruled out by the confirmed answer (one winner, one debut album, one act per song). Andy Abraham and Journey South as later X Factor acts, the other Streets album titles, and Arctic Monkeys being from Sheffield (the page mentions the city only in passing) are from memory.
+
+Two of the new questions repeated another subject's and were replaced: The X Factor's first winner (also new in TV & Radio) with Keane's debut album Hopes and Fears, 2004 (https://en.wikipedia.org/wiki/Hopes_and_Fears); Rage Against the Machine's 2009 Christmas number one (already in Christmas & Miscellany) with Avril Lavigne's debut single Complicated, 2002 (https://en.wikipedia.org/wiki/Complicated_(Avril_Lavigne_song)).

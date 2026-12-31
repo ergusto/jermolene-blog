@@ -99,3 +99,16 @@ Added 21 easy, 27 medium, 12 hard. Each line: question, fact checked, source see
 - Distractors not individually sourced (Rev. Sydney Smith, Charles Kingsley and Francis Kilvert as real clergymen-writers; The Siege of Krishnapur; the Chimneys, Sittaford and Gossington place names): they only need to be wrong, and they are.
 
 Dropped after the set check: "How many lines does a limerick have?" (duplicates a question already in xmas.json).
+
+
+## 2026-12-31: retuned for players born in the early 1990s
+
+Marked 2 as `"audience": "older"` (1 medium, 1 hard) and added 2 for the 1990-94 generation at the same levels. Nearly everything else here is school-type literature or language still in use, so it stays.
+
+### Marked
+- Which railway-loving poet was Poet Laureate from 1972 to 1984 (medium): a public figure of the 1970s and 80s, known to those who were around rather than from school.
+- Who wrote the 'Just William' books (hard): children's reading of earlier generations, little read by 1990s children.
+
+### Added
+- Which author wrote the Alex Rider teenage spy novels (medium): Anthony Horowitz. https://en.wikipedia.org/wiki/Alex_Rider Wrong options are other teen series authors: Charlie Higson (Young Bond, https://en.wikipedia.org/wiki/Young_Bond), Robert Muchamore (CHERUB, https://en.wikipedia.org/wiki/CHERUB), Darren Shan (The Saga of Darren Shan, https://en.wikipedia.org/wiki/The_Saga_of_Darren_Shan).
+- Who illustrated the Tracy Beaker books (hard): Nick Sharratt, who illustrated over 50 of Jacqueline Wilson's books including The Story of Tracy Beaker. https://en.wikipedia.org/wiki/Nick_Sharratt The wrong options (Quentin Blake, Tony Ross, Axel Scheffler) are other children's illustrators; that they did not draw Tracy Beaker rests on the Sharratt page, not on pages of their own.

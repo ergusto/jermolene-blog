@@ -115,3 +115,23 @@ Dropped after the set check: "Which TV cook was known as 'The Galloping Gourmet'
 
 ## 2026-12-30: replacements after review
 - "Which lager was advertised as 'reassuringly expensive'?" → "Which brand's 1970s adverts starred a 'secret lemonade drinker'?" (R White's): R. White's 'Secret Lemonade Drinker' campaign was launched in 1973. https://en.wikipedia.org/wiki/R._White%27s
+
+## 2026-12-31: retuned for players born in the early 1990s
+
+Marked `"audience": "older"` (5: one easy, four medium):
+- "The 1970s Smash adverts featured robots…": 1970s advert, off air before they were born.
+- "'Everyone's a fruit and nut case'…": 1970s advert jingle.
+- "'Don't forget the Fruit Gums, Mum'…": 1950s and 60s slogan.
+- "Fanny Cradock's TV cookery partner…": TV cook of the 1950s to 70s.
+- "Which brand's 1970s adverts starred a 'secret lemonade drinker'?": 1970s and 80s advert.
+
+Left unmarked though considered: Marathon, the Milk Tray man, PG Tips chimps, Oxo mum, Hovis boy on the bike, Ready Brek, Turkish Delight, Two Fat Ladies, Babycham (all ran into or were repeated in the 1990s and 2000s, or are still talked about).
+
+Added `"audience": "90s"` (one easy, four medium), checked against Wikipedia article text:
+- Turkey Twizzlers: a Bernard Matthews product singled out in Jamie's School Dinners in 2005 and discontinued that year. https://en.wikipedia.org/wiki/Turkey_Twizzlers
+- Cadbury gorilla: 2007 Dairy Milk advert, the gorilla drums to Phil Collins' "In the Air Tonight". https://en.wikipedia.org/wiki/Gorilla_(advertisement)
+- Wispa: discontinued 2003, returned in 2007 helped by an internet campaign (permanent from 2008). https://en.wikipedia.org/wiki/Wispa
+- Nando's: founded 1987 in Rosettenville, Johannesburg, South Africa. https://en.wikipedia.org/wiki/Nando%27s
+- Sunny Delight: launched in the UK in April 1998; December 1999 reports of a four-year-old whose skin turned orange. https://en.wikipedia.org/wiki/SunnyD
+
+Wrong options were not each searched separately (Wikipedia's API began rate-limiting).

@@ -203,3 +203,37 @@ Dropped or left:
 - Queen's 'Thank God It's Christmas', the Waitresses, Chuck Berry's 'Run Rudolph Run', the Harlem Community Choir, Josh Groban in The Polar Express: confirmed, kept back as spare hard questions.
 - Split stays 35/45/20 (56 easy, 72 medium, 32 hard). Lint flags only the older ids it flagged before (cm-03, cm-04, cm-05, cm-09, cm-28); no new id is flagged.
 - cm-111 is a Christmas No.2, so it sits under Christmas Pop, not Christmas Number Ones.
+
+## 2026-12-31: retuned for players born in the early 1990s
+
+Marked `"audience": "older"` (12: 4 medium, 8 hard). The famous Christmas songs of any decade were left alone; these depend on forgotten acts or chart trivia from before about 1990:
+- cm-13 "Who had the 1972 Christmas No.1 'Long Haired Lover…'": Little Jimmy Osmond, a 1970s chart act.
+- cm-14 "Whose 'When a Child Is Born'…": which crooner had the 1976 No.1.
+- cm-16 "Which a cappella group had the 1983…": The Flying Pickets.
+- cm-17 "Which song gave the late Jackie Wilson…": a 1986 reissue.
+- cm-56 "Who had the first ever UK Christmas No.1…": Al Martino, 1952.
+- cm-57 "Which duo had the 1982 Christmas No.1…": Renée and Renato.
+- cm-58 "Which song gave Dickie Valentine…": 1955.
+- cm-136 "Which calypso singer took 'Mary's Boy Child'…": the 1957 chart; the Boney M. question stays.
+- cm-152 "Which Liverpool comedy trio…": The Scaffold, 1968.
+- cm-153 "Which Welsh rocker had the 1970…": Dave Edmunds.
+- cm-154 "Which pianist had the 1954…": Winifred Atwell.
+- cm-159 "The BBC's The Box of Delights (1984)…": a 1984 children's serial.
+
+Added `"audience": "90s"` (12: 4 medium, 8 hard):
+- cm-161: 'Killing in the Name' became the 2009 UK Christmas number one after a Facebook campaign — https://en.wikipedia.org/wiki/Killing_in_the_Name
+- cm-162: 'Sound of the Underground', debut single after Popstars: The Rivals, was the 2002 Christmas number one; One True Voice's 'Sacred Trust' was second — https://en.wikipedia.org/wiki/Sound_of_the_Underground_(song)
+- cm-163: 'Santa Tell Me' is by Ariana Grande, released 24 November 2014 — https://en.wikipedia.org/wiki/Santa_Tell_Me
+- cm-164: Crazy Frog's 'Jingle Bells' was released in late November 2005; the character was marketed by a ringtone provider — https://en.wikipedia.org/wiki/Jingle_Bells_(Crazy_Frog_song) and https://en.wikipedia.org/wiki/Crazy_Frog
+- cm-165: Matt Cardle's 'When We Collide', the 2010 Christmas number one, is Biffy Clyro's 'Many of Horror' — https://en.wikipedia.org/wiki/Many_of_Horror
+- cm-166: 'When You Believe' was made for The Prince of Egypt (1998); Leon Jackson's version was the 2007 Christmas number one — https://en.wikipedia.org/wiki/When_You_Believe and https://en.wikipedia.org/wiki/Leon_Jackson
+- cm-167: 'Skyscraper' was recorded by Demi Lovato (2011); Sam Bailey's cover was the 2013 Christmas number one — https://en.wikipedia.org/wiki/Skyscraper_(song) and https://en.wikipedia.org/wiki/Sam_Bailey
+- cm-168: 'Proper Crimbo' (December 2003, No.4) was written and performed by Leigh Francis, creator of Bo' Selecta! — https://en.wikipedia.org/wiki/Proper_Crimbo
+- cm-169: 'Don't Shoot Me Santa' is by The Killers, released 27 November 2007 — https://en.wikipedia.org/wiki/Don%27t_Shoot_Me_Santa
+- cm-170: Dizzee Rascal was 'the only artist to add lyrics to the song' on Band Aid 20 (2004) — https://en.wikipedia.org/wiki/Band_Aid_20
+- cm-171: Josh Groban's 'Believe' is from the 2004 film The Polar Express — https://en.wikipedia.org/wiki/Believe_(Josh_Groban_song)
+- cm-172: Nativity! is a 2009 British Christmas film; 'Sparkle and Shine' is listed among the songs from the film — https://en.wikipedia.org/wiki/Nativity!_(film) and https://en.wikipedia.org/wiki/Nativity!_The_Musical
+
+Lint: still only the older flags (cm-03, cm-04, cm-05, cm-09, cm-28); no new id is flagged. The questions avoid naming The X Factor, which is the answer to cm-50.
+
+cm-161 (Rage Against the Machine, 2009) repeated a Christmas & Miscellany question and was taken out again; one medium question was unmarked to keep the count.

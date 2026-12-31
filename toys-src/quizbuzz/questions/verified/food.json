@@ -705,7 +705,8 @@
    "Jupiter",
    "Venus"
   ],
-  "k": 0
+  "k": 0,
+  "audience": "older"
  },
  {
   "c": "food",
@@ -921,7 +922,8 @@
    "Topic",
    "Galaxy Caramel"
   ],
-  "k": 1
+  "k": 1,
+  "audience": "older"
  },
  {
   "c": "food",
@@ -1209,7 +1211,8 @@
    "Mackintosh's",
    "Bassett's"
   ],
-  "k": 1
+  "k": 1,
+  "audience": "older"
  },
  {
   "c": "food",
@@ -1341,7 +1344,8 @@
    "Harry",
    "Freddie"
   ],
-  "k": 0
+  "k": 0,
+  "audience": "older"
  },
  {
   "c": "food",
@@ -2085,7 +2089,8 @@
    "Canada Dry",
    "R White's"
   ],
-  "k": 3
+  "k": 3,
+  "audience": "older"
  },
  {
   "c": "food",
@@ -2266,5 +2271,70 @@
    "Carrot"
   ],
   "k": 0
+ },
+ {
+  "c": "food",
+  "d": 1,
+  "q": "Which Bernard Matthews product became notorious after a 2005 TV campaign about school dinners?",
+  "a": [
+   "Turkey Dinosaurs",
+   "Turkey Drummers",
+   "Turkey Twizzlers",
+   "Turkey Escalopes"
+  ],
+  "k": 2,
+  "audience": "90s"
+ },
+ {
+  "c": "food",
+  "d": 2,
+  "q": "In a 2007 Cadbury advert, a gorilla played the drums to a song by whom?",
+  "a": [
+   "Sting",
+   "Phil Collins",
+   "Elton John",
+   "Rod Stewart"
+  ],
+  "k": 1,
+  "audience": "90s"
+ },
+ {
+  "c": "food",
+  "d": 2,
+  "q": "Which Cadbury bar, dropped in 2003, came back in 2007 after an internet campaign?",
+  "a": [
+   "Twirl",
+   "Boost",
+   "Double Decker",
+   "Wispa"
+  ],
+  "k": 3,
+  "audience": "90s"
+ },
+ {
+  "c": "food",
+  "d": 2,
+  "q": "The chicken restaurant chain Nando's was founded in 1987 in which country?",
+  "a": [
+   "South Africa",
+   "Portugal",
+   "Brazil",
+   "Australia"
+  ],
+  "k": 0,
+  "audience": "90s"
+ },
+ {
+  "c": "food",
+  "d": 2,
+  "q": "Which soft drink, launched in Britain in 1998, was reported to have turned a child's skin orange?",
+  "a": [
+   "Capri-Sun",
+   "Sunny Delight",
+   "Um Bongo",
+   "Fruit Shoot"
+  ],
+  "k": 1,
+  "audience": "90s"
  }
 ]

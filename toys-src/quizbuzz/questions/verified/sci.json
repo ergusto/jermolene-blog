@@ -333,7 +333,8 @@
    "Christopher Cockerell",
    "Alan Sugar"
   ],
-  "k": 1
+  "k": 1,
+  "audience": "older"
  },
  {
   "c": "sci",
@@ -489,7 +490,8 @@
    "Jet engine",
    "Bagless vacuum"
   ],
-  "k": 0
+  "k": 0,
+  "audience": "older"
  },
  {
   "c": "sci",
@@ -1377,7 +1379,8 @@
    "Amstrad",
    "Dragon"
   ],
-  "k": 0
+  "k": 0,
+  "audience": "older"
  },
  {
   "c": "sci",
@@ -2338,5 +2341,44 @@
    "Sprat"
   ],
   "k": 0
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "Which car-sized rover landed on Mars in August 2012?",
+  "a": [
+   "Spirit",
+   "Sojourner",
+   "Curiosity",
+   "Opportunity"
+  ],
+  "k": 2,
+  "audience": "90s"
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "In which year did Apple's first iPhone go on sale?",
+  "a": [
+   "2007",
+   "2003",
+   "2005",
+   "2010"
+  ],
+  "k": 0,
+  "audience": "90s"
+ },
+ {
+  "c": "sci",
+  "d": 2,
+  "q": "What does USB stand for?",
+  "a": [
+   "Unified System Bridge",
+   "Universal Signal Board",
+   "Ultra Speed Bus",
+   "Universal Serial Bus"
+  ],
+  "k": 3,
+  "audience": "90s"
  }
 ]
