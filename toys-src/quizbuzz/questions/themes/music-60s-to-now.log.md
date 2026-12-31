@@ -1,0 +1,104 @@
+# Music: 60s to Now: fact-check log
+
+Right answers and the details in each question were checked against the source given; most wrong options were judged by reading, not looked up.
+
+- mu-01: fact confirmed. https://americansongwriter.com/behind-the-meaning-of-dancing-queen-by-abba/ https://www.azlyrics.com/lyrics/abba/dancingqueen.html
+- mu-02: fact confirmed. https://en.wikipedia.org/wiki/We_Will_Rock_You
+- mu-03: fact confirmed. https://en.wikipedia.org/wiki/Don%27t_Stop_Believin%27 https://www.officialcharts.com/songs/glee-cast-dont-stop-believin/
+- mu-04: fact confirmed. https://en.wikipedia.org/wiki/Africa_(song)
+- mu-05: fact confirmed. https://en.wikipedia.org/wiki/I_Wanna_Dance_with_Somebody_(Who_Loves_Me) https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_1980s
+- mu-06: fact confirmed. https://en.wikipedia.org/wiki/Purple_Rain_(album)
+- mu-07: fact confirmed. https://en.wikipedia.org/wiki/Hey_Jude
+- mu-08: fact confirmed. https://en.wikipedia.org/wiki/Sweet_Caroline https://smoothradio.com/artists/neil-diamond/sweet-caroline-england-fans-lyrics-why
+- mu-09: fact confirmed. https://en.wikipedia.org/wiki/Respect_(song)
+- mu-10: fact confirmed. https://en.wikipedia.org/wiki/September_(song)
+- mu-11: fact confirmed. https://en.wikipedia.org/wiki/Ice_Ice_Baby
+- mu-12: fact confirmed. https://en.wikipedia.org/wiki/Slash_(musician)
+- mu-13: fact confirmed. https://en.wikipedia.org/wiki/Livin%27_on_a_Prayer
+- mu-14: fact confirmed. https://en.wikipedia.org/wiki/Video_Killed_the_Radio_Star
+- mu-15: fact confirmed. https://en.wikipedia.org/wiki/Dreams_(Fleetwood_Mac_song)
+- mu-16: fact confirmed. https://en.wikipedia.org/wiki/I_Will_Always_Love_You
+- mu-17: fact confirmed. https://en.wikipedia.org/wiki/Gangsta%27s_Paradise
+- mu-18: fact confirmed. https://en.wikipedia.org/wiki/Tainted_Love
+- mu-19: fact confirmed. https://en.wikipedia.org/wiki/Blue_Monday_(New_Order_song)
+- mu-20: fact confirmed. https://en.wikipedia.org/wiki/I_Feel_Love
+- mu-21: fact confirmed. https://en.wikipedia.org/wiki/Mel_B
+- mu-22: fact confirmed. https://americansongwriter.com/oasis-wonderwall-behind-the-song/
+- mu-23: fact confirmed. https://en.wikipedia.org/wiki/Barbie_Girl
+- mu-24: fact confirmed. https://en.wikipedia.org/wiki/I_Want_It_That_Way
+- mu-25: fact confirmed. https://en.wikipedia.org/wiki/Steps_(pop_group)
+- mu-26: fact confirmed. https://en.wikipedia.org/wiki/...Baby_One_More_Time
+- mu-27: fact confirmed. https://en.wikipedia.org/wiki/Tubthumping
+- mu-28: fact confirmed. https://en.wikipedia.org/wiki/Macarena
+- mu-29: fact confirmed. https://en.wikipedia.org/wiki/Bring_It_All_Back https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_1990s
+- mu-30: fact confirmed. https://en.wikipedia.org/wiki/Genie_in_a_Bottle
+- mu-31: fact confirmed. https://en.wikipedia.org/wiki/Torn_(song) https://en.wikipedia.org/wiki/Natalie_Imbruglia
+- mu-32: fact confirmed. https://en.wikipedia.org/wiki/OK_Computer
+- mu-33: fact confirmed. https://en.wikipedia.org/wiki/Bitter_Sweet_Symphony
+- mu-34: fact confirmed. https://en.wikipedia.org/wiki/C%27est_la_Vie_(B*Witched_song)
+- mu-35: fact confirmed. https://en.wikipedia.org/wiki/Because_We_Want_To
+- mu-36: fact confirmed. https://en.wikipedia.org/wiki/Jagged_Little_Pill
+- mu-37: fact confirmed. https://en.wikipedia.org/wiki/Firestarter_(The_Prodigy_song) https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_1990s
+- mu-38: fact confirmed. https://en.wikipedia.org/wiki/Blue_(Da_Ba_Dee) https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_1990s
+- mu-39: fact confirmed. https://en.wikipedia.org/wiki/Nirvana_(band)
+- mu-40: fact confirmed. https://en.wikipedia.org/wiki/Shirley_Manson
+- mu-41: fact confirmed. https://en.wikipedia.org/wiki/Under_the_Bridge
+- mu-42: fact confirmed. https://en.wikipedia.org/wiki/...Baby_One_More_Time
+- mu-43: fact confirmed. https://en.wikipedia.org/wiki/Block_Rockin%27_Beats
+- mu-44: fact confirmed. https://en.wikipedia.org/wiki/Busted_(band)
+- mu-45: fact confirmed. https://en.wikipedia.org/wiki/5_Colours_in_Her_Hair
+- mu-46: fact confirmed. https://en.wikipedia.org/wiki/Single_Ladies_(Put_a_Ring_on_It)
+- mu-47: fact confirmed. https://en.wikipedia.org/wiki/Umbrella_(song)
+- mu-48: fact confirmed. https://en.wikipedia.org/wiki/Hey_Ya!
+- mu-49: fact confirmed. https://en.wikipedia.org/wiki/Black_Eyed_Peas
+- mu-50: fact confirmed. https://en.wikipedia.org/wiki/Just_Dance_(song) https://en.wikipedia.org/wiki/Poker_Face_(Lady_Gaga_song)
+- mu-51: fact confirmed. https://en.wikipedia.org/wiki/Back_to_Black
+- mu-52: fact confirmed. https://en.wikipedia.org/wiki/Hips_Don't_Lie
+- mu-53: fact confirmed. https://en.wikipedia.org/wiki/Yellow_(Coldplay_song) https://en.wikipedia.org/wiki/Coldplay_discography
+- mu-54: fact confirmed. https://en.wikipedia.org/wiki/You're_Beautiful
+- mu-55: fact confirmed. https://en.wikipedia.org/wiki/Sex_on_Fire https://en.wikipedia.org/wiki/Use_Somebody
+- mu-56: fact confirmed. https://en.wikipedia.org/wiki/Welcome_to_the_Black_Parade
+- mu-57: fact confirmed. https://en.wikipedia.org/wiki/How_You_Remind_Me
+- mu-58: fact confirmed. https://en.wikipedia.org/wiki/Bring_Me_to_Life
+- mu-59: fact confirmed. https://en.wikipedia.org/wiki/Born_to_Do_It
+- mu-60: fact confirmed. https://en.wikipedia.org/wiki/Gotta_Get_Thru_This_(song)
+- mu-61: fact confirmed. https://en.wikipedia.org/wiki/Unwritten_(song)
+- mu-62: fact confirmed. https://en.wikipedia.org/wiki/Justin_Timberlake
+- mu-63: fact confirmed. https://en.wikipedia.org/wiki/Smile_(Lily_Allen_song) https://en.wikipedia.org/wiki/Lily_Allen_discography
+- mu-64: fact confirmed. https://en.wikipedia.org/wiki/That's_Not_My_Name
+- mu-65: fact confirmed. https://en.wikipedia.org/wiki/She's_So_Lovely_(song)
+- mu-66: fact confirmed. https://en.wikipedia.org/wiki/Yeah!_(Usher_song) https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_2000s
+- mu-67: fact confirmed. https://en.wikipedia.org/wiki/In_da_Club
+- mu-68: fact confirmed. https://en.wikipedia.org/wiki/Milkshake_(song)
+- mu-69: fact confirmed. https://en.wikipedia.org/wiki/All_the_Small_Things
+- mu-70: fact confirmed. https://en.wikipedia.org/wiki/Mercy_(Duffy_song)
+- mu-71: fact confirmed. https://en.wikipedia.org/wiki/Now_You're_Gone_(Basshunter_song)
+- mu-72: fact confirmed. https://en.wikipedia.org/wiki/Brit_Awards_2009 https://en.wikipedia.org/wiki/The_Promise_(Girls_Aloud_song)
+- mu-73: fact confirmed. https://en.wikipedia.org/wiki/Valerie_(Zutons_song)
+- mu-74: fact confirmed. https://en.wikipedia.org/wiki/Klaxons
+- mu-75: fact confirmed. https://en.wikipedia.org/wiki/The_Kooks https://en.wikipedia.org/wiki/Na%C3%AFve_(song)
+- mu-76: fact confirmed. https://en.wikipedia.org/wiki/Groovejet_(If_This_Ain't_Love)
+- mu-77: fact confirmed. https://en.wikipedia.org/wiki/Lady_(Hear_Me_Tonight)
+- mu-78: fact confirmed. https://en.wikipedia.org/wiki/Chelsea_Dagger https://en.wikipedia.org/wiki/The_Fratellis
+- mu-79: fact confirmed. https://en.wikipedia.org/wiki/Overload_(Sugababes_song)
+- mu-80: answer confirmed, but wording too broad: only +, ×, ÷, = and − are maths symbols; he also has No.6 Collaborations Project, Autumn Variations and Play. https://en.wikipedia.org/wiki/Ed_Sheeran
+- mu-81: fact confirmed. https://en.wikipedia.org/wiki/Harry_Styles
+- mu-82: fact confirmed. https://en.wikipedia.org/wiki/Gangnam_Style
+- mu-83: fact confirmed. https://en.wikipedia.org/wiki/1989_(album)
+- mu-84: fact confirmed. https://en.wikipedia.org/wiki/Call_Me_Maybe
+- mu-85: fact confirmed. https://en.wikipedia.org/wiki/Happy_(Pharrell_Williams_song)
+- mu-86: fact confirmed. https://en.wikipedia.org/wiki/New_Rules
+- mu-87: fact confirmed. https://en.wikipedia.org/wiki/Stormzy https://en.wikipedia.org/wiki/Glastonbury_Festival_2019
+- mu-88: fact confirmed. https://en.wikipedia.org/wiki/No_Time_to_Die_(song)
+- mu-89: fact confirmed. https://en.wikipedia.org/wiki/Sam_Ryder
+- mu-90: fact confirmed. https://en.wikipedia.org/wiki/Royals_(song) https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_2010s
+- mu-91: fact confirmed. https://en.wikipedia.org/wiki/Take_Me_to_Church
+- mu-92: fact confirmed. https://en.wikipedia.org/wiki/Get_Lucky_(Daft_Punk_song)
+- mu-93: fact confirmed. https://en.wikipedia.org/wiki/Little_Mix
+- mu-94: fact confirmed. https://en.wikipedia.org/wiki/Human_(Rag'n'Bone_Man_song)
+- mu-95: fact confirmed. https://en.wikipedia.org/wiki/Drivers_License_(song)
+- mu-96: fact confirmed. https://en.wikipedia.org/wiki/Rather_Be
+- mu-97: fact confirmed. https://en.wikipedia.org/wiki/An_Awesome_Wave
+- mu-98: fact confirmed. https://en.wikipedia.org/wiki/Raye https://en.wikipedia.org/wiki/Brit_Awards_2024
+- mu-99: fact confirmed. https://en.wikipedia.org/wiki/Latch_(song)
+- mu-100: fact confirmed. https://en.wikipedia.org/wiki/Wet_Leg https://en.wikipedia.org/wiki/Chaise_Longue_(song)
